@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>页面索引</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@700;900&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #ffffff;
+        --surface: #ffffff;
+        --surface-hover: #f6f4f1;
+        --ink: #1c1a17;
+        --ink-soft: #57534b;
+        --line: #e3ded6;
+        --accent: #a93226;
+        --accent-soft: #f9ecea;
+        --chip: #f1eee9;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #171512;
+          --surface: #1f1c19;
+          --surface-hover: #282420;
+          --ink: #f0ece5;
+          --ink-soft: #b3aa9d;
+          --line: #38322c;
+          --accent: #e0786a;
+          --accent-soft: #33201d;
+          --chip: #2a2622;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+        line-height: 1.6;
+      }
+      .wrap {
+        max-width: 680px;
+        margin: 0 auto;
+        padding: 28px 20px 40px;
+      }
+      header.top { margin-bottom: 22px; }
+      h1 {
+        font-family: "Noto Serif SC", "Songti SC", serif;
+        font-weight: 900;
+        font-size: 30px;
+        line-height: 1.25;
+        margin: 0 0 8px;
+        letter-spacing: 0.02em;
+      }
+      .lede {
+        margin: 0;
+        color: var(--ink-soft);
+        font-size: 15px;
+      }
+      .lede strong { color: var(--ink); font-weight: 600; }
+
+      .search { margin: 20px 0 6px; }
+      .search label {
+        display: block;
+        font-size: 13px;
+        color: var(--ink-soft);
+        margin-bottom: 6px;
+      }
+      .search input {
+        width: 100%;
+        min-height: 48px;
+        padding: 10px 14px;
+        font-size: 16px;
+        font-family: inherit;
+        color: var(--ink);
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        outline: none;
+      }
+      .search input:focus { border-color: var(--accent); }
+
+      section.group { margin-top: 30px; }
+      h2.group-title {
+        font-family: "Noto Serif SC", "Songti SC", serif;
+        font-weight: 700;
+        font-size: 19px;
+        margin: 0 0 4px;
+        padding-bottom: 8px;
+        border-bottom: 2px solid var(--ink);
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+      }
+      h2.group-title .count {
+        font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+        font-size: 13px;
+        font-weight: 400;
+        color: var(--ink-soft);
+      }
+      ul.entries { list-style: none; margin: 0; padding: 0; }
+      li.entry { border-bottom: 1px solid var(--line); }
+      li.entry:last-child { border-bottom: none; }
+      a.row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 16px 10px;
+        margin: 0 -10px;
+        border-radius: 10px;
+        text-decoration: none;
+        color: inherit;
+        min-height: 56px;
+      }
+      a.row:hover, a.row:focus-visible { background: var(--surface-hover); }
+      a.row:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+      .row-main { flex: 1 1 auto; min-width: 0; }
+      .row-name {
+        font-size: 17px;
+        font-weight: 600;
+        line-height: 1.4;
+        overflow-wrap: anywhere;
+      }
+      .row-desc {
+        font-size: 14px;
+        color: var(--ink-soft);
+        margin-top: 2px;
+        line-height: 1.55;
+      }
+      .row-meta {
+        display: inline-block;
+        margin-top: 6px;
+        font-size: 12px;
+        color: var(--ink-soft);
+        background: var(--chip);
+        border-radius: 999px;
+        padding: 2px 9px;
+      }
+      .row-arrow {
+        flex: 0 0 auto;
+        font-size: 22px;
+        line-height: 1;
+        color: var(--accent);
+        font-weight: 300;
+      }
+      .empty {
+        display: none;
+        margin-top: 28px;
+        padding: 22px 16px;
+        text-align: center;
+        color: var(--ink-soft);
+        font-size: 15px;
+        background: var(--accent-soft);
+        border-radius: 10px;
+      }
+      footer {
+        margin-top: 44px;
+        padding-top: 16px;
+        border-top: 1px solid var(--line);
+        color: var(--ink-soft);
+        font-size: 13px;
+        text-align: center;
+      }
+      footer p { margin: 2px 0; }
+      @media (max-width: 480px) {
+        .wrap { padding: 22px 16px 36px; }
+        h1 { font-size: 26px; }
+        a.row { padding: 15px 8px; margin: 0 -8px; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <header class="top">
+        <h1>页面索引</h1>
+        <p class="lede">我给你做的页面都在这里，一共 <strong>6 个</strong>，按主题分好组，点任意一行就能打开。</p>
+      </header>
+
+      <div class="search">
+        <label for="q">按名字或关键词找页面</label>
+        <input id="q" type="search" placeholder="比如：菜谱、机票、体重…" autocomplete="off" />
+      </div>
+
+      <section class="group" data-group>
+        <h2 class="group-title">烹饪 <span class="count">2 个页面</span></h2>
+        <ul class="entries">
+          <li class="entry" data-search="2026 圣诞大餐 圣诞 节日大餐 菜品 做法 调料 时间线 奇亚籽水果汤 jing 甜点 红油鸡脚 葱油手撕鸡 翠花排骨 油焖大虾 卤肉饭">
+            <a class="row" href="/2026-christmas-dinner/">
+              <span class="row-main">
+                <span class="row-name">2026圣诞大餐</span>
+                <span class="row-desc" style="display:block">2026年12月25日圣诞大餐全部菜品、做法调料、时间线，含Jing的奇亚籽水果汤。</span>
+                <span class="row-meta">最近更新 2026-12-25</span>
+              </span>
+              <span class="row-arrow" aria-hidden="true">›</span>
+            </a>
+          </li>
+          <li class="entry" data-search="菜谱 烹饪 炸酱面 煎牛排 拿手菜 卤肉饭 火烧 保定">
+            <a class="row" href="/recipes/">
+              <span class="row-main">
+                <span class="row-name">菜谱</span>
+                <span class="row-desc" style="display:block">28 道菜的菜谱页，含红油、油焖大虾、红油鸡脚和拿手菜清单。</span>
+                <span class="row-meta">最近更新 2026-12-06</span>
+              </span>
+              <span class="row-arrow" aria-hidden="true">›</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <section class="group" data-group>
+        <h2 class="group-title">厨房与家居项目 <span class="count">3 个页面</span></h2>
+        <ul class="entries">
+          <li class="entry" data-search="wok 猛火灶 户外 商用 灶 coolerDepot cw23 厨房">
+            <a class="row" href="/wok-kitchen-research/">
+              <span class="row-main">
+                <span class="row-name">Home Commercial Wok Kitchen Research</span>
+                <span class="row-desc" style="display:block">户外商用猛火灶调研，含 CoolerDepot CW23 等选项。</span>
+              </span>
+              <span class="row-arrow" aria-hidden="true">›</span>
+            </a>
+          </li>
+          <li class="entry" data-search="eden prairie 燃气灶 安装 规则 许可 家居">
+            <a class="row" href="/eden-prairie-gas-rules/">
+              <span class="row-main">
+                <span class="row-name">Eden Prairie 燃气灶安装规则</span>
+                <span class="row-desc" style="display:block">Eden Prairie 燃气灶安装许可与规则指南。</span>
+              </span>
+              <span class="row-arrow" aria-hidden="true">›</span>
+            </a>
+          </li>
+          <li class="entry" data-search="厨房 刀具 钢材 全表 小红书 jokid 碳素钢 半不锈 不锈钢 粉末钢 牌号 成分 hrc 硬度 白纸 青纸 银三 vg-10 440c">
+            <a class="row" href="/knife-steel/">
+              <span class="row-main">
+                <span class="row-name">厨房刀具钢材全表</span>
+                <span class="row-desc" style="display:block">小红书 jokid 12 张截图整理，碳素钢/半不锈/不锈钢/粉末钢对照、23 个牌号总表可搜索筛选、各钢种成分与 HRC，原文不一致处有标注。</span>
+                <span class="row-meta">最近更新 2026-12-15</span>
+              </span>
+              <span class="row-arrow" aria-hidden="true">›</span>
+            </a>
+          </li>
+          <li class="entry" data-search="电箱 接线 开关 配电箱 断路器 electric panel main sub panel breaker 家里">
+            
+          </li>
+        </ul>
+      </section>
+
+      <section class="group" data-group>
+        <h2 class="group-title">旅行 <span class="count">1 个页面</span></h2>
+        <ul class="entries">
+          <li class="entry" data-search="首尔 北京 机票 旅行 2027 行程">
+            
+          </li>
+          <li class="entry" data-search="moment clinic 植发 诊所 首尔 调研 医疗">
+            
+          </li>
+          <li class="entry" data-search="洛杉矶 行程 旅行 lax getty center 马里布 里根图书馆 格里菲斯天文台 周末">
+            <a class="row" href="/los-angeles-trip/">
+              <span class="row-main">
+                <span class="row-name">洛杉矶行程计划</span>
+                <span class="row-desc" style="display:block">2026 年 12 月 19–20 日四人（Jun、Jing、Jixiang、Xiaoyi）洛杉矶周末行程——Getty Center、马里布日落、里根图书馆、格里菲斯天文台，含费用与出发前清单。</span>
+              </span>
+              <span class="row-arrow" aria-hidden="true">›</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      
+
+      <p class="empty" id="empty">没有找到匹配的页面，换个关键词试试。</p>
+
+      <footer>
+        <p>最后更新：2026-12-26</p>
+        <p>新页面会陆续加进来。</p>
+      </footer>
+    </main>
+
+    <script>
+      (function () {
+        var input = document.getElementById('q');
+        var empty = document.getElementById('empty');
+        var groups = Array.prototype.slice.call(document.querySelectorAll('[data-group]'));
+        input.addEventListener('input', function () {
+          var q = input.value.trim().toLowerCase();
+          var anyVisible = false;
+          groups.forEach(function (group) {
+            var groupVisible = false;
+            group.querySelectorAll('.entry').forEach(function (entry) {
+              var text = (entry.textContent + ' ' + (entry.getAttribute('data-search') || '')).toLowerCase();
+              var show = !q || text.indexOf(q) !== -1;
+              entry.style.display = show ? '' : 'none';
+              if (show) { groupVisible = true; anyVisible = true; }
+            });
+            group.style.display = groupVisible ? '' : 'none';
+          });
+          empty.style.display = anyVisible ? 'none' : 'block';
+        });
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Eden Prairie 燃气灶安装规则</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f6f5f2; --surface:#ffffff; --surface2:#eeece7; --ink:#1a1e23; --muted:#5b6570;
+    --line:#d9d5cc; --accent:#b33a1f; --accent-ink:#8f2c15; --teal:#0f5e5a; --teal-bg:#e6f2f0;
+    --amber:#8a5a00; --amber-bg:#fdf3d7; --red-bg:#fdecea; --red:#9b1c1c; --green-bg:#eaf5e9; --green:#1d5c2a;
+    --radius:14px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#14171a; --surface:#1e2227; --surface2:#262b31; --ink:#ece9e2; --muted:#a7b0ba;
+      --line:#3a4048; --accent:#ff7a5c; --accent-ink:#ff9a82; --teal:#5ec2b8; --teal-bg:#17302e;
+      --amber:#f0c35c; --amber-bg:#332a12; --red-bg:#3a1a1a; --red:#ff9a9a; --green-bg:#17301c; --green:#8fd69a; }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans SC",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.75;font-size:16px}
+  a{color:var(--teal);text-underline-offset:3px}
+  .wrap{max-width:920px;margin:0 auto;padding:0 18px 56px}
+  /* header */
+  header{padding:30px 0 8px}
+  .loc{font-size:13px;letter-spacing:.06em;color:var(--muted);font-weight:700}
+  h1{font-family:"Noto Serif SC",serif;font-size:clamp(28px,6vw,42px);line-height:1.25;margin:8px 0 10px;font-weight:900}
+  .lede{font-size:17px;color:var(--ink);max-width:44em;margin:0}
+  .lede strong{color:var(--accent-ink)}
+  .meta{margin-top:14px;font-size:13.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
+  /* scope banner */
+  .scope{margin:18px 0 0;background:var(--amber-bg);border:1px solid color-mix(in srgb,var(--amber) 35%,transparent);border-radius:var(--radius);padding:14px 16px;font-size:14.5px}
+  .scope b{color:var(--amber)}
+  /* verdicts */
+  .verdicts{margin:20px 0 6px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media (max-width:640px){ .verdicts{grid-template-columns:1fr} }
+  .vcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+  .vcard .k{font-size:12.5px;font-weight:900;letter-spacing:.08em;color:var(--muted)}
+  .vcard .big{font-size:21px;font-weight:900;line-height:1.4;margin:4px 0 4px}
+  .vcard p{margin:0;font-size:14px;color:var(--muted)}
+  .vcard .big em{font-style:normal;color:var(--accent-ink)}
+  /* nav */
+  nav.toc{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);padding:10px 0;border-bottom:1px solid var(--line);margin-top:18px;display:flex;gap:6px;flex-wrap:wrap}
+  nav.toc a{display:inline-flex;align-items:center;min-height:36px;padding:4px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);text-decoration:none;font-size:14px;font-weight:700}
+  nav.toc a:hover{border-color:var(--accent);color:var(--accent-ink)}
+  section{padding-top:34px}
+  h2{font-family:"Noto Serif SC",serif;font-size:clamp(22px,4.5vw,28px);line-height:1.35;margin:0 0 6px;display:flex;gap:10px;align-items:baseline}
+  h2 .no{font-family:"Noto Sans SC",sans-serif;font-size:13px;font-weight:900;color:#fff;background:var(--accent);border-radius:6px;padding:2px 8px;flex:none;transform:translateY(-2px)}
+  @media (prefers-color-scheme: dark){ h2 .no{color:#1a0f0b} }
+  h3{font-size:17px;margin:22px 0 6px}
+  p{margin:8px 0}
+  .sub{color:var(--muted);margin-top:0}
+  .rule{background:var(--teal-bg);border-radius:var(--radius);padding:14px 16px;font-size:15px;margin:14px 0}
+  .rule b{color:var(--teal)}
+  .warn{background:var(--red-bg);border-radius:var(--radius);padding:14px 16px;font-size:15px;margin:14px 0}
+  .warn b{color:var(--red)}
+  /* diagram */
+  .diagram{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin:16px 0}
+  .diagram svg{width:100%;height:auto;display:block}
+  .diagram figcaption{font-size:13px;color:var(--muted);margin-top:8px}
+  /* tables */
+  .tbl{width:100%;border-collapse:collapse;margin:14px 0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;font-size:14.5px}
+  .tbl th,.tbl td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+  .tbl tr:last-child th,.tbl tr:last-child td{border-bottom:none}
+  .tbl thead th{background:var(--surface2);font-size:13px;letter-spacing:.03em}
+  .tbl td.num{font-weight:900;white-space:nowrap}
+  .cite{font-size:12.5px;color:var(--muted);display:block;margin-top:2px}
+  @media (max-width:640px){
+    .tbl,.tbl tbody,.tbl tr,.tbl td,.tbl th{display:block;width:100%}
+    .tbl thead{display:none}
+    .tbl tr{padding:8px 0;border-bottom:1px solid var(--line)}
+    .tbl tr:last-child{border-bottom:none}
+    .tbl td,.tbl th{border-bottom:none;padding:4px 12px}
+    .tbl td.num{font-size:17px}
+  }
+  .fee{display:flex;gap:16px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin:14px 0;flex-wrap:wrap}
+  .fee .amt{font-size:38px;font-weight:900;line-height:1;color:var(--accent-ink)}
+  .fee p{margin:0;font-size:14.5px;flex:1;min-width:220px}
+  .yesno{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+  @media (max-width:640px){ .yesno{grid-template-columns:1fr} }
+  .yn{border-radius:var(--radius);padding:14px 16px;font-size:14.5px}
+  .yn.no{background:var(--red-bg)} .yn.no b{color:var(--red)}
+  .yn.maybe{background:var(--amber-bg)} .yn.maybe b{color:var(--amber)}
+  .yn h4{margin:0 0 6px;font-size:15px}
+  .yn ul{margin:6px 0 0;padding-left:18px}
+  ul.tight{margin:8px 0;padding-left:20px}
+  ul.tight li{margin:4px 0}
+  /* calculator */
+  .calc{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin:16px 0}
+  .calc h3{margin-top:0}
+  .calc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  @media (max-width:640px){ .calc-grid{grid-template-columns:1fr} }
+  .calc label{font-size:13.5px;font-weight:700;display:block}
+  .calc input,.calc select{width:100%;margin-top:4px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-size:16px;min-height:44px}
+  .calc-out{margin-top:14px;background:var(--surface2);border-radius:10px;padding:14px 16px;font-size:15px}
+  .calc-out .res{font-size:22px;font-weight:900}
+  .calc-out small{color:var(--muted);display:block;margin-top:6px;font-size:13px;line-height:1.6}
+  /* steps */
+  ol.steps{counter-reset:st;list-style:none;padding:0;margin:14px 0}
+  ol.steps li{counter-increment:st;position:relative;padding:12px 14px 12px 52px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);margin:10px 0;font-size:15px}
+  ol.steps li::before{content:counter(st);position:absolute;left:14px;top:12px;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:900;font-size:14px;display:flex;align-items:center;justify-content:center}
+  .phone{font-weight:900;white-space:nowrap}
+  /* sources */
+  .sources{font-size:13.5px;color:var(--muted)}
+  .sources li{margin:6px 0;word-break:break-all}
+  footer{margin-top:36px;border-top:1px solid var(--line);padding-top:14px;font-size:13px;color:var(--muted)}
+  .flag{display:inline-block;font-size:12px;font-weight:900;background:var(--amber-bg);color:var(--amber);border-radius:6px;padding:1px 7px;margin-left:6px;vertical-align:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="loc">EDEN PRAIRIE, MINNESOTA · HENNEPIN COUNTY · 天然气：CENTERPOINT ENERGY</div>
+  <h1>在 Eden Prairie 装家用燃气灶，要守哪些规矩</h1>
+  <p class="lede">你现在是电玻璃灶台，想换成标准家用燃气灶。结论先说：<strong>间距记住上方 30 英寸、新跑气管必须办许可且不能自己跑、油烟机在明州超过 300 CFM 就要算补风</strong>——而且很多数字最终以你买的那台灶和那台罩的说明书为准。</p>
+  <p class="meta">规范依据：2020 Minnesota State Building Code（2020 年 3 月 31 日生效），采用 2018 年版 IMC / IFGC 并经 Minn. Rules ch. 1346 明州修正。费用为 2026 年 11 月 24 日在市 ePermits 估算器实时核实的结果。</p>
+  <div class="scope"><b>范围说明：</b>本页只讲<strong>标准列名（listed）住宅燃气灶</strong>（ANSI Z21.1 的 freestanding / slide-in 家用灶）。<strong>不包括商用炒锅灶</strong>——商用灶走 IMC/IFGC 第 506–509 条商用厨房排风和 NFPA 96，是完全另一套规则，别拿本页的数字去套商用灶。</div>
+</header>
+
+<div class="verdicts" aria-label="四问速览">
+  <div class="vcard"><div class="k">① 间距</div><div class="big">上方 <em>30″</em> · 两侧下方 <em>0″</em></div><p>灶面上方到可燃物/金属柜至少 30 英寸，有规定保护可降到 24 英寸；灶面以上两侧到可燃侧墙一般 6 英寸。</p></div>
+  <div class="vcard"><div class="k">② 许可</div><div class="big">新跑气管 <em>必须办</em>，$31</div><p>机械许可 Gas Piping 类别，1 个开口 $30 + $1 州附加费，要做气密试验并过最终检查。只换灶不办管则须先打电话确认。</p></div>
+  <div class="vcard"><div class="k">③ 自己装</div><div class="big">跑新管 <em>不行</em></div><p>燃气管须 Class A Gasfitter 持证施工；自住房的 plumbing 例外不适用于燃气管。燃气表绝对不能自己碰。</p></div>
+  <div class="vcard"><div class="k">④ 油烟机</div><div class="big">默认 <em>外排</em> · 补风看 <em>300 CFM</em></div><p>明州不是全国通行的 400 CFM 阈值：既有住宅排风额定超过 300 CFM 就要按表计算补风，算出负值就不用补。</p></div>
+</div>
+
+<nav class="toc" aria-label="本页目录">
+  <a href="#clearance">1 间距</a><a href="#permit">2 许可</a><a href="#diy">3 能否自己装</a><a href="#hood">4 油烟机</a><a href="#steps">5 动工顺序</a><a href="#sources">来源</a>
+</nav>
+
+<!-- ============ 1 CLEARANCE ============ -->
+<section id="clearance">
+  <h2><span class="no">1</span>间距：离墙、离柜多远</h2>
+  <p class="sub">通用规范给的是底线，<strong>灶具标签和制造商说明书才是最终数字</strong>——说明书更严就从严（IFGC 623.1 / 623.4）。下面先看图，再看表。</p>
+
+  <figure class="diagram">
+    <svg viewBox="0 0 640 330" role="img" aria-label="燃气灶间距示意图：上方30英寸、保护时24英寸、两侧6英寸、下方0英寸">
+      <!-- cabinets -->
+      <rect x="70" y="30" width="500" height="58" rx="4" fill="none" stroke="currentColor" stroke-width="2" opacity=".55"/>
+      <text x="320" y="55" text-anchor="middle" font-size="14" fill="currentColor" opacity=".7">上方壁柜 / 可燃物（柜底）</text>
+      <text x="320" y="76" text-anchor="middle" font-size="12" fill="currentColor" opacity=".55">柜深等细则见说明书</text>
+      <!-- side tall cabinets -->
+      <rect x="70" y="150" width="86" height="140" rx="4" fill="none" stroke="currentColor" stroke-width="2" opacity=".55"/>
+      <rect x="484" y="150" width="86" height="140" rx="4" fill="none" stroke="currentColor" stroke-width="2" opacity=".55"/>
+      <text x="113" y="225" text-anchor="middle" font-size="12" fill="currentColor" opacity=".7">侧墙/</text>
+      <text x="113" y="243" text-anchor="middle" font-size="12" fill="currentColor" opacity=".7">高柜</text>
+      <text x="527" y="225" text-anchor="middle" font-size="12" fill="currentColor" opacity=".7">侧墙/</text>
+      <text x="527" y="243" text-anchor="middle" font-size="12" fill="currentColor" opacity=".7">高柜</text>
+      <!-- range -->
+      <rect x="216" y="196" width="208" height="94" rx="4" fill="none" stroke="currentColor" stroke-width="2.5"/>
+      <line x1="216" y1="196" x2="424" y2="196" stroke="currentColor" stroke-width="4"/>
+      <circle cx="262" cy="196" r="10" fill="none" stroke="currentColor" stroke-width="2"/>
+      <circle cx="320" cy="196" r="13" fill="none" stroke="currentColor" stroke-width="2"/>
+      <circle cx="378" cy="196" r="10" fill="none" stroke="currentColor" stroke-width="2"/>
+      <text x="320" y="248" text-anchor="middle" font-size="14" font-weight="bold" fill="currentColor">燃气灶</text>
+      <text x="320" y="270" text-anchor="middle" font-size="12" fill="currentColor" opacity=".6">灶台面以下贴柜 0″</text>
+      <!-- vertical dim 30" -->
+      <line x1="600" y1="88" x2="600" y2="196" stroke="#b33a1f" stroke-width="2"/>
+      <line x1="570" y1="88" x2="612" y2="88" stroke="#b33a1f" stroke-width="2"/>
+      <line x1="424" y1="196" x2="612" y2="196" stroke="#b33a1f" stroke-width="2"/>
+      <text x="606" y="140" font-size="15" font-weight="bold" fill="#b33a1f" text-anchor="middle" transform="rotate(90 606 140)"></text>
+      <text x="588" y="130" font-size="16" font-weight="bold" fill="#b33a1f">30″</text>
+      <text x="588" y="150" font-size="11" fill="#b33a1f">无保护</text>
+      <text x="588" y="166" font-size="11" fill="#b33a1f">24″ 有保护</text>
+      <!-- side dims 6" -->
+      <line x1="156" y1="176" x2="216" y2="176" stroke="#0f5e5a" stroke-width="2"/>
+      <line x1="156" y1="168" x2="156" y2="184" stroke="#0f5e5a" stroke-width="2"/>
+      <line x1="216" y1="168" x2="216" y2="184" stroke="#0f5e5a" stroke-width="2"/>
+      <text x="186" y="164" font-size="14" font-weight="bold" fill="#0f5e5a" text-anchor="middle">6″</text>
+      <line x1="424" y1="176" x2="484" y2="176" stroke="#0f5e5a" stroke-width="2"/>
+      <line x1="424" y1="168" x2="424" y2="184" stroke="#0f5e5a" stroke-width="2"/>
+      <line x1="484" y1="168" x2="484" y2="184" stroke="#0f5e5a" stroke-width="2"/>
+      <text x="454" y="164" font-size="14" font-weight="bold" fill="#0f5e5a" text-anchor="middle">6″</text>
+      <!-- floor -->
+      <line x1="40" y1="290" x2="600" y2="290" stroke="currentColor" stroke-width="2" opacity=".4"/>
+    </svg>
+    <figcaption>正视图示意（非按比例）：红色为灶面上方到可燃物的垂直间距，绿色为灶面以上两侧到可燃侧墙/高柜的典型间距。30″ 量的是到可燃物的距离，不是到油烟机罩底的距离。</figcaption>
+  </figure>
+
+  <table class="tbl">
+    <thead><tr><th>位置</th><th>要求</th><th>依据</th></tr></thead>
+    <tbody>
+      <tr><td>灶台面<strong>上方</strong>到可燃物及金属柜（无保护）</td><td class="num">≥ 30″（762 mm）</td><td>IFGC 623.7 / IRC G2447.5（2018 版）</td></tr>
+      <tr><td>上方间距<strong>降到 24″</strong> 的条件（满足其一）</td><td class="num">24″（610 mm）</td><td>① 可燃物下侧贴 ≥1/4″ 隔热板、外覆 ≥0.0122″ 金属板；② 装 ≥0.0122″ 金属排风罩，罩与可燃物留 ≥1/4″ 间隙、罩宽 ≥ 灶宽且居中；③ 按说明书在灶上方装列名器具/微波炉<span class="cite">IFGC 623.7</span></td></tr>
+      <tr><td>灶台面<strong>以下</strong>（≤36″ 高）两侧及灶背对可燃柜体</td><td class="num">0″ 可贴合</td><td>制造商典型值（GE 官方支持页；Viking 说明书同为两侧 0″）</td></tr>
+      <tr><td>灶台面<strong>以上</strong>两侧到可燃侧墙 / 高柜</td><td class="num">6″（典型值）</td><td>GE、Viking、Fulgor 等制造商说明书<span class="flag">以说明书为准</span></td></tr>
+      <tr><td>6″ 侧向范围内的壁柜</td><td class="num">柜深 ≤13″，柜底距灶面 ≥18″</td><td>Viking / Fulgor 说明书（专业灶例证）<span class="flag">以说明书为准</span></td></tr>
+      <tr><td>正上方壁柜（无罩时）</td><td class="num">通常 ≥30″；个别专业灶 36–48″</td><td>各型号差异大<span class="flag">完全看说明书</span></td></tr>
+    </tbody>
+  </table>
+
+  <div class="rule"><b>容易搞混的一点：</b>30″ 是灶面到<strong>可燃物</strong>的距离。金属排风罩本身按说明书装在 24″ 处是可以的（上面第 ② 种情形），但罩<strong>上方</strong>的木柜仍要满足 30″/24″ 规则。上置微波炉（OTR）同理：能不能低于 30″，看微波炉自己的列名和说明书，由检查员按说明书判定。</div>
+  <p>另外两点：带开放式上置烤架（open-top broiler）的灶另有 IFGC 623.5 的罩体规定，标准住宅灶一般不涉及；明州直接采用的是 IFGC 而不是 NFPA 54，NFPA 54 在明州主要只管<strong>未列名</strong>器具的间距（Minn. R. 1346.5301），日常就按 IFGC 623.7 + 说明书走，两者数字一致。</p>
+</section>
+
+<!-- ============ 2 PERMIT ============ -->
+<section id="permit">
+  <h2><span class="no">2</span>许可：要不要办、多少钱</h2>
+  <p class="sub">分两种情形，结论不一样。你这种<strong>电改气、要新跑管线</strong>的，属于第一种，没有疑问。</p>
+
+  <h3>情形 A：新装燃气灶 + 新跑燃气管线 —— 必须办</h3>
+  <div class="fee">
+    <div class="amt">$31</div>
+    <p><strong>机械许可（Mechanical）· Gas Piping – 1 or More Openings</strong>，1 个开口：Gas Piping $30 + 州附加费 $1 = <strong>$31</strong>。2026 年 11 月 24 日在市 ePermits 费用估算器实时核实。通过 ePermits 在线申请，或交纸质 Mechanical/HVAC Permit Application。</p>
+  </div>
+  <ul class="tight">
+    <li><strong>要检查：</strong>申请表列的检查项包括 <strong>Gas Air Test（燃气气密试验）</strong>和 <strong>Final / Gas Final</strong>，另有 Rough-In 等视工程而定。检查预约电话 <span class="phone">952-949-8341</span>。</li>
+    <li><strong>没办许可就开工：许可费双倍。</strong>许可 180 天内不开工、或停工 180 天以上即作废。</li>
+    <li><strong>费用提醒：</strong>纸质申请表里的估值费率表标注 “AS OF 10-23-07”，年代很旧；除已实时核实的燃气管每开口 $30+$1 外，其他机械工作（如同时做新风管）是否另按估值计费，未能实时核实，以 ePermits 估算器和市里答复为准。</li>
+    <li><strong>电的部分另算：</strong>电气许可不归市里管、由州 DLI 办。电改气若要动电路（废弃 240V 电灶电路、加 120V 插座），须另办州电气许可。</li>
+  </ul>
+
+  <h3>情形 B：只换灶、不动管线 —— 先打电话确认<span class="flag">未定论</span></h3>
+  <p>已有燃气管口和关断阀、只是把旧燃气灶换成新灶接上软管：<strong>燃气管费肯定不收</strong>（市表写明燃气管费只在新装或改动管线时收）。但“是否仍需一张机械许可”两边依据打架——州规则 Minn. R. 1300.0120 说安装、<em>更换</em>受管制的燃气系统要先取得许可，市申请表的工作类型里也有 Replace 一项；而邻市 Duluth 明确写了“更换已有独立关断阀的器具不需要燃气管许可”（只能参照，不能直接套到 Eden Prairie）。Eden Prairie 的公开页面没有写明这个例外。</p>
+  <div class="warn"><b>动工前务必致电 Building Inspections <span class="phone">952-949-8342</span> 确认，并留个记录。</b>只要涉及换阀门、延长/改径管线、穿墙穿楼板，就回到情形 A，必须办许可。</div>
+</section>
+
+<!-- ============ 3 DIY ============ -->
+<section id="diy">
+  <h2><span class="no">3</span>自己装：哪部分能碰，哪部分不能</h2>
+  <p class="sub">一句话：<strong>管线不能自己跑，表不能碰；</strong>在已有验收管口上接灶这一小段，处于灰色地带，要以市里答复为准。</p>
+
+  <div class="yesno">
+    <div class="yn no"><h4>✕ 不能自己做</h4>
+      <ul>
+        <li><strong>跑新燃气管</strong>：黑铁管/CSST、分支、改径、穿墙穿楼板、加阀门——全部不行</li>
+        <li><strong>换阀门、改管线</strong>：属于管线改动，须许可 + 持证人员</li>
+        <li><strong>动燃气表</strong>：开总阀、解锁表锁、改表——绝对不可以，表是 CenterPoint 的财产</li>
+      </ul>
+    </div>
+    <div class="yn maybe"><h4>△ 灰色地带，先问市里</h4>
+      <ul>
+        <li>在<strong>已有且验收过</strong>的管口上，用认证软管接上新灶、开已有阀门、检漏</li>
+        <li>没有官方条文明确允许；承包商口径称部分城市允许房主在已有管口上接器具</li>
+        <li>且多数新灶说明书要求 “qualified installer” 安装——以 <span class="phone">952-949-8342</span> 的答复为准，建议仍由持证人员做并检漏</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>为什么跑管必须持证</h3>
+  <ul class="tight">
+    <li><strong>市申请表直接写明：</strong>燃气管线（包括 cooktop/range 分支）“MUST BE LICENSED AS A ‘CLASS A’ GASFITTER”。注意 Class A Gasfitter 是<strong>城市能力执照（competency card）体系</strong>的称谓，不是州 DLI 发的执照；Eden Prairie 具体如何认定，须向 Building Inspections 核实。<span class="flag">待市里确认</span></li>
+    <li><strong>州层面：</strong>明州对机械承包商没有州执照，但 Minn. Stat. §326B.197 要求承包燃气管等工作的人须向 DLI 提交 <strong>$25,000 Mechanical Contractor Bond</strong>（备案费 $100，两年有效）。</li>
+    <li><strong>别套用 plumbing 例外：</strong>Minn. Stat. §326B.46 允许房主在自住房里自己做给排水（plumbing），但燃气管在明州归机械/燃气规范（ch. 1346）、走机械许可，<strong>不在这个例外里</strong>。“我能自己换水龙头”推不出“我能自己接燃气管”。</li>
+  </ul>
+
+  <h3>持证施工时要满足的细节（验收时可对照）</h3>
+  <table class="tbl">
+    <tbody>
+      <tr><td><strong>关断阀</strong></td><td>每台灶一个独立阀，在<strong>同一房间、距灶 ≤6 英尺</strong>、位于连接器上游、随手可操作<span class="cite">IFGC 409.5</span></td></tr>
+      <tr><td><strong>软管连接器</strong></td><td>列名认证（ANSI Z21.24），灶具最长 <strong>≤6 英尺</strong>；每台灶只用一个；全程在同一房间，<strong>不得穿墙、穿楼板、穿天花板</strong>，不得藏墙内<span class="cite">IFGC 411.1.3.1</span></td></tr>
+      <tr><td><strong>气密试验</strong></td><td>新管/改管后须做压力气密试验（市检查项 Gas Air Test），通过后才能通气；所有接头检漏（肥皂水或检漏仪）</td></tr>
+      <tr><td><strong>沉积弯</strong></td><td>多数燃气器具要装，但<strong>灶具在 IFGC 408 的豁免清单上</strong>，以现行条文和检查员核对为准</td></tr>
+      <tr><td><strong>防倾倒支架</strong></td><td>灶具随附的 anti-tip 支架必须装，检查员常查</td></tr>
+      <tr><td><strong>管径校核</strong></td><td>按 IFGC 第 402 章按总负荷和管长算；电改气要确认既有表具容量和主管够不够带新增灶具；CSST 须按说明书做电气跨接（bonding）</td></tr>
+    </tbody>
+  </table>
+
+  <div class="warn"><b>CenterPoint 的红线：</b>不要自行改动、维修燃气表，也不要自行开关燃气阀。表被锁或断气后，只有 CenterPoint 技术员能解锁开气（预约时须有 18 岁以上成年人在场）。闻到燃气味：先离场，再打 <span class="phone">612-372-5050</span> / <span class="phone">800-296-9815</span>，紧急情况打 911。表后到灶的管线归你所有、由你维护；表和表前引入管归 CenterPoint。如果家里现在<strong>完全没有燃气</strong>（全电住宅），新开户、立管、装表要提前数周联系 CenterPoint，并和市许可、检查的顺序协调好。</div>
+</section>
+
+<!-- ============ 4 HOOD ============ -->
+<section id="hood">
+  <h2><span class="no">4</span>油烟机：外排、风管、高度、补风</h2>
+  <p class="sub">明州住宅厨房排风看的是 Minnesota Mechanical Code（2018 IMC + 明州修正）第 505 条，不是 IRC M1503。</p>
+
+  <h3>外排还是循环？</h3>
+  <table class="tbl">
+    <tbody>
+      <tr><td><strong>外排（默认要求）</strong></td><td>家用烹饪排风须经薄板风管<strong>排到室外</strong>，排放点设止回风阀；<strong>不得排进阁楼或爬行空间</strong><span class="cite">IMC 505.3 / 501.3（明州版）</span></td></tr>
+      <tr><td><strong>循环（例外允许）</strong></td><td>须同时满足：是<strong>列名贴标的无管罩</strong>、<strong>按制造商说明书安装</strong>、厨房另有按 IMC 第 4 章的机械或自然通风。注意循环罩<strong>去不掉燃气燃烧产物（一氧化碳、水汽）</strong>，只过滤油烟气味</td></tr>
+      <tr><td><strong>排出口位置</strong></td><td>距地界线 ≥3 英尺、距可开启门窗 ≥3 英尺、距机械进风口 ≥10 英尺<span class="cite">IMC 501.3.1</span></td></tr>
+    </tbody>
+  </table>
+
+  <h3>风管与高度</h3>
+  <table class="tbl">
+    <tbody>
+      <tr><td><strong>材质</strong></td><td><strong>镀锌钢、不锈钢、铝或铜</strong>薄板风管，内壁光滑、气密、带止回风阀，独立于其他排风系统。波纹软管、塑料管不能作排风主管（积油、有火灾风险）<span class="cite">IMC 505.3（明州版）</span></td></tr>
+      <tr><td><strong>尺寸</strong></td><td>规范没有统一最小尺寸，<strong>以罩的说明书为准，风管不得小于罩的出风口</strong>。常见最小规格：6″ 圆管或 3¼×10″ 矩形管；大风量罩常需 8–10″<span class="flag">以说明书为准</span></td></tr>
+      <tr><td><strong>长度</strong></td><td>规范没有统一上限，<strong>按罩说明书的等效长度表</strong>算（常见上限约 30–50 英尺等效长度；每个 90° 弯头约折 10 英尺，风帽折算看厂家表）<span class="flag">以说明书为准</span></td></tr>
+      <tr><td><strong>安装高度</strong></td><td>规范<strong>没有统一数字</strong>，以罩的列名说明书为准。常见范围 24–36″（灶面到罩底），燃气灶一般取上限 30–36″<span class="flag">以说明书为准</span></td></tr>
+      <tr><td><strong>列名</strong></td><td>罩的风扇须符合 UL 507；带整体下排风的灶具须符合 UL 858 或 ANSI Z21.1<span class="cite">IMC 505.2（经 1346.0505 修正）</span></td></tr>
+    </tbody>
+  </table>
+  <p>一个例外供参考：下排风（downdraft）系统的风管可用 Schedule 40 PVC，但条件很苛刻——须埋在地面混凝土板下、管沟砂砾回填、室内外露出各 ≤1 英寸（IMC 505.3 例外 2）。</p>
+
+  <h3>补风：明州规则和全国版不一样 ⚠️</h3>
+  <div class="warn"><b>不要套用网上常见的 “超过 400 CFM 就要补风”（IRC M1503.6）。那是全国示范规范，明州用自己的 IMC 501.4 体系取代了它。</b></div>
+  <ul class="tight">
+    <li><strong>触发点是 300 CFM，不是 400：</strong>既有住宅安装额定 <strong>&gt;300 CFM</strong> 的排风系统，就要按表计算（1994 年后建的房用表 501.4.3(1)，1994 年前用表 501.4.3(2)）。装/换通风燃烧器具、固体燃料器具时也会触发。</li>
+    <li><strong>算法：</strong>补风需求 = 80% × 排风额定值（另加干衣机等项）− 房屋渗透量（房屋面积 × 压力系数，系数按屋内燃烧器具类型取 0.03–0.25 cfm/平方英尺）。<strong>算出负值 = 不需要补风。</strong>动力补风若与排风电气联锁且风量匹配，也无需额外补风。</li>
+    <li><strong>为什么老房更容易中招：</strong>屋里有自然排风（大气式）燃气热水器/炉的老房，压力系数只有 0.03–0.06，渗透量小，几乎必然需要补风；全屋密封/直接排风器具的新一点的房，系数高，同样的罩可能完全不用补。</li>
+    <li><strong>真要装补风时：</strong>被动开口 &gt;8″ 须设电动风门并与最大排风系统联锁（有大气式器具时禁用气压式风门）；开口折合 &gt;11″ 须用动力补风并联锁匹配；补风量 ≥175 cfm 时引入位置有专门要求；进风口距室外地面 ≥12″、带 ≥1/4″ 耐腐蚀网罩。最终由市机械检查员按计算表判定。<span class="cite">Minn. R. 1346.0501（IMC 501.4 明州修正）</span></li>
+  </ul>
+
+  <div class="calc" aria-label="补风粗略估算">
+    <h3>补风粗算（只判断量级）</h3>
+    <div class="calc-grid">
+      <div><label for="cfm">油烟机额定风量（CFM）</label><input id="cfm" type="number" inputmode="numeric" min="0" max="2000" step="10" value="400"></div>
+      <div><label for="area">房屋面积（平方英尺）</label><input id="area" type="number" inputmode="numeric" min="0" max="20000" step="50" value="2000"></div>
+      <div><label for="factor">屋内燃烧器具类型（压力系数）</label>
+        <select id="factor">
+          <option value="0.15" selected>动力/直接排风器具（示例系数 0.15）</option>
+          <option value="0.25">密封燃烧器具为主（0.25）</option>
+          <option value="0.06">有大气式热水器/炉（0.06）</option>
+          <option value="0.03">大气式器具 + 老房（0.03）</option>
+        </select></div>
+    </div>
+    <div class="calc-out" id="out" aria-live="polite"></div>
+    <small style="color:var(--muted)">公式：补风需求 ≈ 80% × 额定风量 − 面积 × 系数。系数范围 0.03–0.25 来自明州表 501.4.3 的说明，0.15 为研究报告中 1995 年建、2,000 平方英尺、全屋动力/直接排风住宅的示例取值。此处未计干衣机等附加项，也未区分 1994 年前后两张表——正式结论须按 Minn. R. 1346.0501 全表计算并经检查员判定。额定 ≤300 CFM 的既有住宅排风不触发此计算。</small>
+  </div>
+
+  <p>选罩的排风量参考：明州规范附录表 C-1（1346.6010）按灶具宽度和类型给了建议排风量，是推荐值不是强制最低值；以灶具总 BTU 和罩具制造商建议为准。600+ CFM 的大风量罩几乎总是需要动力补风，先算再买。</p>
+</section>
+
+<!-- ============ 5 STEPS ============ -->
+<section id="steps">
+  <h2><span class="no">5</span>建议的动工顺序</h2>
+  <ol class="steps">
+    <li><strong>先定型号，拿到两份说明书。</strong>灶具和油烟机各一份安装说明书，逐项核对：间距、罩高、风管尺寸与等效长度、补风要求。后面所有争议都以说明书 + 检查员为准。</li>
+    <li><strong>打电话给 Eden Prairie Building Inspections <span class="phone">952-949-8342</span> 确认三件事：</strong>新跑气管的许可类型与费用；若日后只换灶是否需要许可；Class A Gasfitter 资格如何认定。</li>
+    <li><strong>找承包商办许可。</strong>承包商须持有 DLI 的 $25,000 Mechanical Contractor Bond 并满足市 Class A Gasfitter 要求，由其通过 ePermits 申请 Gas Piping 许可（1 个开口现行 $31）。</li>
+    <li><strong>施工 → 气密试验 → 市里 Final 检查。</strong>顺序别颠倒：Gas Air Test 和 Final 都过了，才联系 CenterPoint（如需）恢复供气和点火。表具自始至终不要自己碰。</li>
+    <li><strong>罩超过 300 CFM 就先算补风。</strong>按 Minn. R. 1346.0501 表 501.4.3 计算，需要补风的，加装联锁的补风系统，别等检查时再返工。</li>
+  </ol>
+  <div class="rule"><b>还没定论、别当成准话的事项：</b>① 只换灶（不动管）到底要不要机械许可——市公开资料没写明例外，须电话确认；② Class A Gasfitter 的具体发证/认定方式；③ 纸质申请表的估值费率表是 2007 年的，除燃气管 $30+$1 外其余费率未实时核实；④ 你家的建造年份和炉/热水器排风方式未知，补风只能给算法、给不了最终结论；⑤ 罩高、风管尺寸和长度规范无统一数字，买定型号后以该型号说明书为准。</div>
+</section>
+
+<!-- ============ SOURCES ============ -->
+<section id="sources">
+  <h2>来源</h2>
+  <p class="sub">研究于 2026 年 11 月 24 日。标「实时核实」的费用是在 ePermits 系统里实际操作确认的；其余为规范与官网文本读取。Eden Prairie 市官网主站在研究时返回 403，未能实时打开，故动工前以电话确认为最终准绳。</p>
+  <ul class="sources">
+    <li>明州燃气规范并入 2018 IFGC（Minn. R. 1346.5050）：<a href="https://www.revisor.mn.gov/rules/1346.5050/" target="_blank" rel="noopener">revisor.mn.gov/rules/1346.5050</a></li>
+    <li>列名要求、未列名器具按 NFPA 54（Minn. R. 1346.5301）：<a href="https://www.revisor.mn.gov/rules/1346.5301/" target="_blank" rel="noopener">revisor.mn.gov/rules/1346.5301</a></li>
+    <li>IFGC 623.7 灶具上方间距条文：<a href="https://codelibrary.amlegal.com/codes/newyorkcity/latest/NYCadmin/0-0-0-199362" target="_blank" rel="noopener">codelibrary.amlegal.com（NYC 采用的同款 IFGC 条文）</a>；2018 IRC G2447.5：<a href="https://online.flipbuilder.com/mewf/mima/files/basic-html/page638.html" target="_blank" rel="noopener">online.flipbuilder.com</a></li>
+    <li>GE 灶具典型间距（官方支持页）：<a href="https://products.geappliances.com/appliance/gea-support-search-content?contentId=16627" target="_blank" rel="noopener">products.geappliances.com</a>；Viking 安装说明书：<a href="http://media.datatail.com/docs/installation/611845_en.pdf" target="_blank" rel="noopener">media.datatail.com（PDF）</a></li>
+    <li>Eden Prairie ePermits 费用估算器（$31 实时核实）：<a href="https://epermits.logis.org/permits/permitestimator.aspx?city=ep&permitid=9" target="_blank" rel="noopener">epermits.logis.org</a></li>
+    <li>Eden Prairie 机械/HVAC 许可申请表（市 PDF）：<a href="https://www.edenprairiemn.gov/home/showpublisheddocument/451/637770856286100000" target="_blank" rel="noopener">edenprairiemn.gov</a></li>
+    <li>许可要求与燃气免许可清单（Minn. R. 1300.0120）：<a href="https://www.revisor.mn.gov/rules/pdf/1300.0120/2020-03-31%2011:36:40+00:00" target="_blank" rel="noopener">revisor.mn.gov（PDF）</a>；Duluth 市更换器具表述（参照）：<a href="https://duluthmn.gov/csi/commercial-projects/plumbing-gas-piping/" target="_blank" rel="noopener">duluthmn.gov</a></li>
+    <li>DLI $25,000 Mechanical Contractor Bond（§326B.197）：<a href="https://mn.gov/elicense/a-z/?id=1083-231684" target="_blank" rel="noopener">mn.gov/elicense</a>；房主 plumbing 例外（§326B.46）：<a href="https://www.revisor.mn.gov/statutes/2023/cite/326B.46/pdf" target="_blank" rel="noopener">revisor.mn.gov（PDF）</a></li>
+    <li>CenterPoint 表具安全与产权：<a href="https://www.centerpointenergy.com/en-us/business/safety/meter-safety?sa=LA" target="_blank" rel="noopener">centerpointenergy.com</a>；勿自行开关燃气阀：<a href="https://www.centerpointenergy.com/en-us/residential/safety/weather-safety?sa=MN" target="_blank" rel="noopener">centerpointenergy.com</a>；燃气泄漏报修：<a href="https://www.centerpointenergy.com/en-us/safety/natural-gas-leaks" target="_blank" rel="noopener">centerpointenergy.com</a></li>
+    <li>明州机械/燃气规范第 5 章排风（IMC 505.3 / 501.3 / 501.4）：<a href="https://codes.iccsafe.org/content/MNMFGC2020P1/chapter-5-exhaust-systems" target="_blank" rel="noopener">codes.iccsafe.org</a>；补风 501.4 全文（Minn. R. 1346.0501）：<a href="https://www.revisor.mn.gov/rules/1346.0501/" target="_blank" rel="noopener">revisor.mn.gov/rules/1346.0501</a>；厨房排风 505.2（Minn. R. 1346.0505）：<a href="https://www.revisor.mn.gov/rules/1346.0505/" target="_blank" rel="noopener">revisor.mn.gov/rules/1346.0505</a></li>
+    <li>明州补风计算解读（Structure Tech）：<a href="https://structuretech.com/how-to-calculate-makeup-air-for-minnesota-homes-and-the-300-cfm-myth/" target="_blank" rel="noopener">structuretech.com</a></li>
+  </ul>
+</section>
+
+<footer>本页为规范信息整理，不构成施工许可或法律意见；具体工程以所购器具的制造商说明书、Eden Prairie Building Inspections（952-949-8342）与现场检查员的判定为准。燃气作业涉及一氧化碳与泄漏风险，管线与表具请交给持证人员和 CenterPoint。</footer>
+
+</div>
+<script>
+(function(){
+  var cfm=document.getElementById('cfm'), area=document.getElementById('area'),
+      factor=document.getElementById('factor'), out=document.getElementById('out');
+  function fmt(n){ return Math.round(n).toLocaleString('en-US'); }
+  function calc(){
+    var c=parseFloat(cfm.value)||0, a=parseFloat(area.value)||0, f=parseFloat(factor.value)||0;
+    var exhaust=0.8*c, infil=a*f, need=exhaust-infil;
+    var html='';
+    if(c<=300){
+      html='<div class="res">额定 '+fmt(c)+' CFM，未超过 300 CFM 触发线</div>'
+        +'按明州 501.4.3，既有住宅额定 ≤300 CFM 的排风不触发补风计算（其他触发情形除外）。'
+        +'<small>参考量级：80% × '+fmt(c)+' = '+fmt(exhaust)+' CFM；渗透量 '+fmt(a)+' × '+f+' = '+fmt(infil)+' CFM。</small>';
+    } else if(need<=0){
+      html='<div class="res">估算补风需求 ≤ 0 —— 大概率不需要补风</div>'
+        +'80% × '+fmt(c)+' = '+fmt(exhaust)+' CFM 排风，房屋渗透量 '+fmt(a)+' × '+f+' = '+fmt(infil)+' CFM，已覆盖排风量。算出负值即无需补风。'
+        +'<small>仍须按表 501.4.3 正式计算并经检查员确认；若屋内有大气式燃烧器具，请换用 0.03–0.06 系数再算一次。</small>';
+    } else {
+      html='<div class="res">估算需要补风约 '+fmt(need)+' CFM</div>'
+        +'80% × '+fmt(c)+' = '+fmt(exhaust)+' CFM 排风 − 渗透量 '+fmt(infil)+' CFM = '+fmt(need)+' CFM。'
+        +'<small>'+(need>=175?'补风量 ≥175 CFM，引入位置有专门要求（501.4.2）。':'')+'被动开口 >8″ 须电动风门联锁，>11″ 须动力补风。正式方案由承包商按全表计算、检查员判定。</small>';
+    }
+    out.innerHTML=html;
+  }
+  [cfm,area,factor].forEach(function(el){ el.addEventListener('input',calc); el.addEventListener('change',calc); });
+  calc();
+})();
+</script>
+</body>
+</html>
