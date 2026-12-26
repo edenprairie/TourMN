@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Magnetic knife holders for a cleaver</title>
+<style>
+  :root {
+    --ink: #1c1a17;
+    --ink-2: #5c574f;
+    --hairline: #e3ded5;
+    --page: #faf8f4;
+    --card: #ffffff;
+    --accent: #8c3b22;
+    --note-bg: #eef3ea;
+    --note-border: #b8c9ae;
+    --warn-bg: #faf0e6;
+    --warn-border: #e0bd93;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--page);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    line-height: 1.75;
+    font-size: 16px;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 28px 20px 64px; }
+  header.page { padding: 24px 0 8px; }
+  header.page h1 { font-size: 30px; margin: 0 0 10px; line-height: 1.3; }
+  header.page .fact { color: var(--accent); font-size: 14px; margin: 0 0 8px; }
+  header.page .intro { color: var(--ink-2); margin: 0; }
+  figure.hero { margin: 24px 0 8px; }
+  figure.hero img { width: 100%; border-radius: 10px; display: block; }
+  figcaption, .caption { color: var(--ink-2); font-size: 13px; margin-top: 8px; }
+  section { margin-top: 40px; }
+  h2 { font-size: 21px; border-bottom: 1px solid var(--hairline); padding-bottom: 8px; }
+  ol.conclusion { padding-left: 22px; }
+  ol.conclusion li { margin-bottom: 8px; }
+  .row {
+    background: var(--card);
+    border: 1px solid var(--hairline);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+  }
+  .row .head { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+  .row .name { font-weight: 600; }
+  .row .num { color: var(--accent); font-weight: 600; margin-right: 6px; }
+  .row .value { color: var(--accent); font-size: 13px; white-space: nowrap; }
+  .row .detail { color: var(--ink-2); margin-top: 4px; font-size: 15px; }
+  dl.facts { margin: 0; }
+  dl.facts .fact-row {
+    background: var(--card);
+    border: 1px solid var(--hairline);
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-bottom: 10px;
+  }
+  dl.facts dt { font-weight: 600; display: inline; }
+  dl.facts dt::after { content: ":"; }
+  dl.facts dd { display: inline; margin: 0; color: var(--ink-2); }
+  .callout {
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    border: 1px solid;
+    font-size: 15px;
+  }
+  .callout .title { font-weight: 700; margin-bottom: 4px; }
+  .callout.note { background: var(--note-bg); border-color: var(--note-border); }
+  .callout.warning { background: var(--warn-bg); border-color: var(--warn-border); }
+  footer.closing { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--hairline); color: var(--ink-2); font-size: 13px; }
+  a { color: var(--accent); }
+</style>
+<style>
+  .wrap img { max-width: 100%; border-radius: 10px; display: block; }
+  .header h1, h1.title { font-size: 30px; line-height: 1.3; margin: 0 0 10px; }
+  p.fact { color: var(--accent); font-size: 14px; margin: 0 0 8px; }
+  p.intro { color: var(--ink-2); margin: 0; }
+  h2.group-heading { margin-bottom: 14px; }
+  p.group-label { color: var(--accent); font-size: 14px; margin: 0; }
+  .photos { display: flex; gap: 10px; overflow-x: auto; margin: 14px 0; align-items: flex-start; }
+  .photos > * { flex: 0 0 82%; margin: 0; }
+  .photos.is-single > * { flex-basis: 100%; }
+  .photos img, .photo img { width: 100%; max-height: 460px; object-fit: cover; }
+  .product, .recommendation { background: var(--card); border: 1px solid var(--hairline); border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+  .product-line { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-weight: 600; }
+  .product-price, .recommendation-eyebrow { color: var(--accent); }
+  .product-brand, .caption { color: var(--ink-2); font-size: 13px; display: block; }
+  .product-source { display: block; margin-top: 8px; }
+  .tags, .recommendation-meta { display: flex; gap: 8px; margin: 6px 0; font-size: 13px; color: var(--accent); font-weight: 600; }
+  .recommendation-title { font-size: 18px; margin: 4px 0; }
+  .recommendation-links a { display: inline-block; margin-right: 14px; }
+  dl.facts > div { padding: 8px 0; border-top: 1px solid var(--hairline); }
+  dl.facts dt { font-weight: 600; }
+  dl.facts dt::after { content: ":"; }
+  dl.facts dd { display: inline; margin: 0 0 0 4px; color: var(--ink-2); }
+  dl.facts dt { display: inline; }
+  aside.callout .strong { display: block; font-weight: 700; margin-bottom: 4px; }
+  aside.callout[data-tone="note"] { background: var(--note-bg); border-color: var(--note-border); }
+  aside.callout[data-tone="warning"] { background: var(--warn-bg); border-color: var(--warn-border); }
+  ol.steps { padding-left: 0; list-style: none; }
+  ol.steps li { margin-bottom: 8px; }
+  .step-n { color: var(--accent); font-weight: 700; margin-right: 8px; }
+  .table-scroll { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { border: 1px solid var(--hairline); padding: 8px; text-align: left; vertical-align: top; }
+  .cell-label, .visually-hidden { display: none; }
+  .back { font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<p class="back"><a href="/pages/">← 页面索引</a></p>
+<header class="header"><h1 class="title">Magnetic knife holders for a cleaver</h1><p class="intro">Countertop edition, focused on value. The cheapest solid option is XYJ's extra-large block at $30; ENOKING is similar money; Fomidao is the budget pick with real test results. IKEA's block is cheap but too small for a cleaver. And Made In is the splurge that is actually proven with a heavy cleaver.</p></header><section class="group"><h2 class="group-heading">Budget picks</h2><article class="product is-card"><div class="product-media"><div aria-label="Photos of Extra Large Magnetic Knife Block" class="photos is-single" role="region"><div class="photo"><img alt="XYJ extra large acacia magnetic knife block" loading="lazy" src="/knife-holders/1.jpg"/></div></div><span class="tags"><span class="pill">1</span></span></div><div class="product-info"><div class="product-copy"><div class="product-line"><span class="product-name">Extra Large Magnetic Knife Block</span><span class="product-price"><bdi>$29.92</bdi></span></div><span class="product-brand">XYJ · Countertop · acacia · double-sided</span><p class="product-note">The cheapest way in: a big double-sided acacia block from XYJ, the Chinese cleaver brand, with neodymium magnets on both faces and a weighted anti-slip base. Sized for large blades, so a Chinese cleaver fits comfortably. Rated 4.6 from over a thousand Amazon reviews. Amazon only.<span class="product-source"><a class="link" href="https://www.amazon.com/XYJ-Magnetic-Stronge-Organizer-Drilling/dp/B0CWD6S7J1" rel="noopener noreferrer" target="_blank">View at Amazon</a></span></p></div><dl class="facts"><div><dt>Sides</dt><dd><bdi>Two magnetic faces</bdi></dd></div><div><dt>Base</dt><dd><bdi>Weighted, anti-slip</bdi></dd></div><div><dt>Rating</dt><dd><bdi>4.6 / 5 (1,042 Amazon reviews)</bdi></dd></div><div><dt>How to buy</dt><dd><bdi>Amazon only, link below</bdi></dd></div></dl></div></article><article class="product is-card"><div class="product-media"><div aria-label="Photos of Magnetic Knife Block with Acrylic Shield" class="photos is-single" role="region"><div class="photo"><img alt="ENOKING acacia magnetic block with acrylic shield holding knives" loading="lazy" src="/knife-holders/2.jpg"/></div></div><span class="tags"><span class="pill">2</span></span></div><div class="product-info"><div class="product-copy"><div class="product-line"><span class="product-name">Magnetic Knife Block with Acrylic Shield</span><span class="product-price"><bdi>$42.72</bdi></span></div><span class="product-brand">ENOKING · Countertop · acacia · double-sided</span><p class="product-note">Similar value. Double-sided acacia block with a clear acrylic guard in front, plus a slot in back for a cutting board. Rated 4.6 from 1,600+ Amazon reviews, where it sells for about $35. Some reviews mention cracked shields on arrival, so check it on delivery.<span class="product-source"><a class="link" href="https://oicohome.com/products/enoking-magnetic-knife-block-with-acrylic-shield-acacia-wood-double-sided-knife-holder" rel="noopener noreferrer" target="_blank">View at OICO Home</a></span></p></div><dl class="facts"><div><dt>Sides</dt><dd><bdi>Two magnetic faces</bdi></dd></div><div><dt>Extras</dt><dd><bdi>Acrylic shield, cutting board slot</bdi></dd></div><div><dt>Rating</dt><dd><bdi>4.6 / 5 (1,600+ Amazon reviews)</bdi></dd></div><div><dt>How to buy</dt><dd><bdi>OICO Home, or ~$35 on Amazon</bdi></dd></div></dl></div></article><article class="product is-card"><div class="product-media"><div aria-label="Photos of Stainless Steel Magnetic Knife Holder" class="photos is-single" role="region"><div class="photo"><img alt="Fomidao stainless double-sided magnetic block holding knives" loading="lazy" src="/knife-holders/3.jpg"/></div></div><span class="tags"><span class="pill is-pick">3</span><span class="badge">My pick</span></span></div><div class="product-info"><div class="product-copy"><div class="product-line"><span class="product-name">Stainless Steel Magnetic Knife Holder</span><span class="product-price"><bdi>$40</bdi></span></div><span class="product-brand">Fomidao · Countertop · stainless · double-sided</span><p class="product-note">Food &amp; Wine's "Best Value Countertop" pick after hands-on testing: a double-sided stainless block that wipes clean and holds firm. The only budget block here with independent test results behind it. About $40 on Amazon.<span class="product-source"><a class="link" href="https://www.amazon.com/Fomidao-Magnetic-Kitchen-Counter-Stainless/dp/B0F8MYLY4W" rel="noopener noreferrer" target="_blank">View at Amazon</a></span></p></div><dl class="facts"><div><dt>Sides</dt><dd><bdi>Two magnetic faces</bdi></dd></div><div><dt>Test result</dt><dd><bdi>Best value countertop (Food &amp; Wine)</bdi></dd></div><div><dt>Cleanup</dt><dd><bdi>Stainless, wipes clean</bdi></dd></div><div><dt>How to buy</dt><dd><bdi>Amazon only, link below</bdi></dd></div></dl></div></article><article class="product is-card"><div class="product-media"><div aria-label="Photos of SPJUTFISK Knife Block" class="photos is-single" role="region"><div class="photo"><img alt="IKEA SPJUTFISK magnetic bamboo knife block" loading="lazy" src="/knife-holders/4.jpg"/></div></div><span class="tags"><span class="pill">4</span></span></div><div class="product-info"><div class="product-copy"><div class="product-line"><span class="product-name">SPJUTFISK Knife Block</span><span class="product-price"><bdi>$24.99</bdi></span></div><span class="product-brand">IKEA · Countertop · bamboo · magnetic</span><p class="product-note">The IKEA option. Real neodymium magnets and a nice bamboo stand for the price, but it is small: IKEA rates it for 3 larger knives or 5 smaller ones, and nothing says it can carry a heavy cleaver. Fine for a chef knife and a couple of helpers; not one to trust with a cleaver.<span class="product-source"><a class="link" href="https://www.ikea.com/us/en/p/spjutfisk-knife-block-magnetic-bamboo-60605657/" rel="noopener noreferrer" target="_blank">View at IKEA</a></span></p></div><dl class="facts"><div><dt>Capacity</dt><dd><bdi>3 large or 5 small knives</bdi></dd></div><div><dt>Size</dt><dd><bdi>9.5 x 7.75 in</bdi></dd></div><div><dt>Cleaver fit</dt><dd><bdi>Not verified, treat as no</bdi></dd></div><div><dt>How to buy</dt><dd><bdi>IKEA store or ikea.com</bdi></dd></div></dl></div></article></section><section class="group"><h2 class="group-heading">The proven upgrade</h2><article class="product is-card"><div class="product-media"><div class="strip"><div aria-label="Photos of Knife Block, Magnetic Beechwood" class="photos" role="region" tabindex="0"><div class="photo"><img alt="Made In magnetic beechwood knife block" loading="lazy" src="/knife-holders/5.jpg"/></div><div class="photo"><img alt="Made In knife block, base detail" loading="lazy" src="/knife-holders/6.jpg"/></div></div></div><span class="tags"><span class="pill">5</span></span><div class="product-thumbs"><div class="photo"><img alt="" loading="lazy" src="/knife-holders/5.jpg"/></div><div class="photo"><img alt="" loading="lazy" src="/knife-holders/6.jpg"/></div></div></div><div class="product-info"><div class="product-copy"><div class="product-line"><span class="product-name">Knife Block, Magnetic Beechwood</span><span class="product-price"><bdi>$149</bdi></span></div><span class="product-brand">Made In · Countertop · Italian beechwood · double-sided</span><p class="product-note">The proven upgrade. Food &amp; Wine's countertop winner two rounds running: neodymium magnets on both sides, a 10-inch-tall face for long blades, and in their tests it held a heavy cleaver without slipping. Made in Italy, non-skid feet, room for 8 chef's knives. Costs more, but it is the only countertop block here specifically validated with a cleaver.<span class="product-source"><a class="link" href="https://shop.aspenkitchens.com/products/knife-block-magnetic" rel="noopener noreferrer" target="_blank">View at Aspen Kitchens</a></span></p></div><dl class="facts"><div><dt>Holds</dt><dd><bdi>8 chef's knives, both sides</bdi></dd></div><div><dt>Test result</dt><dd><bdi>Countertop winner (Food &amp; Wine), held a heavy cleaver</bdi></dd></div><div><dt>Size</dt><dd><bdi>11.3 x 4.5 x 10.9 in, 5.5 lb</bdi></dd></div><div><dt>How to buy</dt><dd><bdi>Aspen Kitchens, link below</bdi></dd></div></dl></div></article></section><section class="group"><h2 class="group-label">Before you choose</h2><aside class="callout" data-tone="warning"><span class="strong">A cleaver changes the math</span><span>A Chinese cleaver is heavier than anything these blocks are rated for by default, so magnet strength is what matters. Of the budget blocks, only Fomidao has independent test results; XYJ and ENOKING rest on strong review averages. If the cleaver is the knife you reach for daily, the Made In is the one testers actually loaded with a cleaver.</span></aside></section><footer class="closing">Prices checked 17 Oct 2026. Test data from Food &amp; Wine's 2026 magnetic knife holder review.</footer>
+</div>
+</body>
+</html>
