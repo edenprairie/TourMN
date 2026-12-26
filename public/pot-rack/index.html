@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>灶台柜分层架</title>
+<style>
+  :root {
+    --ink: #1c1a17;
+    --ink-2: #5c574f;
+    --hairline: #e3ded5;
+    --page: #faf8f4;
+    --card: #ffffff;
+    --accent: #8c3b22;
+    --note-bg: #eef3ea;
+    --note-border: #b8c9ae;
+    --warn-bg: #faf0e6;
+    --warn-border: #e0bd93;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--page);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    line-height: 1.75;
+    font-size: 16px;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 28px 20px 64px; }
+  header.page { padding: 24px 0 8px; }
+  header.page h1 { font-size: 30px; margin: 0 0 10px; line-height: 1.3; }
+  header.page .fact { color: var(--accent); font-size: 14px; margin: 0 0 8px; }
+  header.page .intro { color: var(--ink-2); margin: 0; }
+  figure.hero { margin: 24px 0 8px; }
+  figure.hero img { width: 100%; border-radius: 10px; display: block; }
+  figcaption, .caption { color: var(--ink-2); font-size: 13px; margin-top: 8px; }
+  section { margin-top: 40px; }
+  h2 { font-size: 21px; border-bottom: 1px solid var(--hairline); padding-bottom: 8px; }
+  ol.conclusion { padding-left: 22px; }
+  ol.conclusion li { margin-bottom: 8px; }
+  .row {
+    background: var(--card);
+    border: 1px solid var(--hairline);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+  }
+  .row .head { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+  .row .name { font-weight: 600; }
+  .row .num { color: var(--accent); font-weight: 600; margin-right: 6px; }
+  .row .value { color: var(--accent); font-size: 13px; white-space: nowrap; }
+  .row .detail { color: var(--ink-2); margin-top: 4px; font-size: 15px; }
+  dl.facts { margin: 0; }
+  dl.facts .fact-row {
+    background: var(--card);
+    border: 1px solid var(--hairline);
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-bottom: 10px;
+  }
+  dl.facts dt { font-weight: 600; display: inline; }
+  dl.facts dt::after { content: ":"; }
+  dl.facts dd { display: inline; margin: 0; color: var(--ink-2); }
+  .callout {
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    border: 1px solid;
+    font-size: 15px;
+  }
+  .callout .title { font-weight: 700; margin-bottom: 4px; }
+  .callout.note { background: var(--note-bg); border-color: var(--note-border); }
+  .callout.warning { background: var(--warn-bg); border-color: var(--warn-border); }
+  footer.closing { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--hairline); color: var(--ink-2); font-size: 13px; }
+  a { color: var(--accent); }
+</style>
+<style>
+  .wrap img { max-width: 100%; border-radius: 10px; display: block; }
+  .header h1, h1.title { font-size: 30px; line-height: 1.3; margin: 0 0 10px; }
+  p.fact { color: var(--accent); font-size: 14px; margin: 0 0 8px; }
+  p.intro { color: var(--ink-2); margin: 0; }
+  h2.group-heading { margin-bottom: 14px; }
+  p.group-label { color: var(--accent); font-size: 14px; margin: 0; }
+  .photos { display: flex; gap: 10px; overflow-x: auto; margin: 14px 0; align-items: flex-start; }
+  .photos > * { flex: 0 0 82%; margin: 0; }
+  .photos.is-single > * { flex-basis: 100%; }
+  .photos img, .photo img { width: 100%; max-height: 460px; object-fit: cover; }
+  .product, .recommendation { background: var(--card); border: 1px solid var(--hairline); border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+  .product-line { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-weight: 600; }
+  .product-price, .recommendation-eyebrow { color: var(--accent); }
+  .product-brand, .caption { color: var(--ink-2); font-size: 13px; display: block; }
+  .product-source { display: block; margin-top: 8px; }
+  .tags, .recommendation-meta { display: flex; gap: 8px; margin: 6px 0; font-size: 13px; color: var(--accent); font-weight: 600; }
+  .recommendation-title { font-size: 18px; margin: 4px 0; }
+  .recommendation-links a { display: inline-block; margin-right: 14px; }
+  dl.facts > div { padding: 8px 0; border-top: 1px solid var(--hairline); }
+  dl.facts dt { font-weight: 600; }
+  dl.facts dt::after { content: ":"; }
+  dl.facts dd { display: inline; margin: 0 0 0 4px; color: var(--ink-2); }
+  dl.facts dt { display: inline; }
+  aside.callout .strong { display: block; font-weight: 700; margin-bottom: 4px; }
+  aside.callout[data-tone="note"] { background: var(--note-bg); border-color: var(--note-border); }
+  aside.callout[data-tone="warning"] { background: var(--warn-bg); border-color: var(--warn-border); }
+  ol.steps { padding-left: 0; list-style: none; }
+  ol.steps li { margin-bottom: 8px; }
+  .step-n { color: var(--accent); font-weight: 700; margin-right: 8px; }
+  .table-scroll { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { border: 1px solid var(--hairline); padding: 8px; text-align: left; vertical-align: top; }
+  .cell-label, .visually-hidden { display: none; }
+  .back { font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<p class="back"><a href="/pages/">← 页面索引</a></p>
+<header class="header"><h1 class="title">灶台柜加层：4 个简单分层架</h1><p class="fact">价格核查于 2026-10-23</p><p class="intro">低成本、免安装的方向：四款都是直接放进柜子就能用的架子，不用钻孔不用裁板。下单前建议先量柜子内宽和内深，并确认架子不压到柜内的燃气软管。</p></header><aside class="callout" data-tone="warning"><span class="strong">买前三件事</span><span>1. 量一下柜子内宽、内深和到管线的净空，对照每款的尺寸。2. 架子摆放避开柜内软管，别压别挤。3. 这些架子是否适合放在你的灶具下方，这里没有按具体灶具型号确认过；材质本身也不等于安全，放之前以灶具说明书为准。</span></aside><section class="group"><h2 class="group-heading">四个方案</h2><article class="product is-card"><div class="product-media"><div aria-label="Photos of 橱柜分层架两件套" class="photos is-single" role="region"><div class="photo"><img alt="SONGMICS 竹木橱柜分层架两件套，错层摆放" loading="lazy" src="/pot-rack/1.jpg"/></div></div><span class="tags"><span class="pill">1</span></span></div><div class="product-info"><div class="product-copy"><div class="product-line"><span class="product-name">橱柜分层架两件套</span><span class="product-price"><bdi>$23.99</bdi></span></div><span class="product-brand">SONGMICS</span><p class="product-note">两个架子可以堆叠、错层或分开放，摆放灵活，比较容易避开柜内的管线。注意板面是竹木配黑钢架，不是全钢。官网页没有标注尺寸和承重，要按实物确认后再判断能放什么。<span class="product-source"><a class="link" href="https://www.songmics.com/products/songmics-songmics-cabinet-organizer-shelf-ukcs014" rel="noopener noreferrer" target="_blank">View at SONGMICS 官网</a></span></p></div><dl class="facts"><div><dt>材质</dt><dd><bdi>竹木板面 + 钢架（非全钢）</bdi></dd></div><div><dt>形式</dt><dd><bdi>两件套，可堆叠 / 错层 / 分开</bdi></dd></div><div><dt>尺寸 / 承重</dt><dd><bdi>官网页未标注</bdi></dd></div></dl></div></article><article class="product is-card"><div class="product-media"><div aria-label="Photos of VARIERA 瓦瑞拉搁板插件" class="photos is-single" role="region"><div class="photo"><img alt="IKEA VARIERA 白色钢制搁板插件" loading="lazy" src="/pot-rack/2.jpg"/></div></div><span class="tags"><span class="pill is-pick">2</span><span class="badge">My pick</span></span></div><div class="product-info"><div class="product-copy"><div class="product-line"><span class="product-name">VARIERA 瓦瑞拉搁板插件</span><span class="product-price"><bdi>$19.99–22.99</bdi></span></div><span class="product-brand">IKEA 宜家</span><p class="product-note">全钢白色小架，浅款 $19.99 是四个里最低的入手价，深款 $22.99，多个可用附带螺丝连在一起。如果量完柜内宽度放得下、灶具说明书也没有限制，这是最简单便宜的全钢选择。宽度固定 12 5/8 英寸，不可调。<span class="product-source"><a class="link" href="https://www.ikea.com/us/en/p/variera-shelf-insert-white-60136623/" rel="noopener noreferrer" target="_blank">View at IKEA</a></span></p></div><dl class="facts"><div><dt>材质</dt><dd><bdi>钢，环氧/聚酯粉末涂层</bdi></dd></div><div><dt>尺寸</dt><dd><bdi>宽 12 5/8"，高 6 1/4"，深 5 1/8" 或 11"</bdi></dd></div><div><dt>安装</dt><dd><bdi>免打孔，直接放入柜内</bdi></dd></div></dl></div></article><article class="product is-card"><div class="product-media"><div aria-label="Photos of 可伸缩锅具竖放架" class="photos is-single" role="region"><div class="photo"><img alt="Simple Houseware 可伸缩锅具竖放架，竖放平底锅和锅盖" loading="lazy" src="/pot-rack/3.jpg"/></div></div><span class="tags"><span class="pill">3</span></span></div><div class="product-info"><div class="product-copy"><div class="product-line"><span class="product-name">可伸缩锅具竖放架</span><span class="product-price"><bdi>$21.87</bdi></span></div><span class="product-brand">Simple Houseware</span><p class="product-note">另一个思路：不加层，把锅竖起来放。每口锅独立拿取，不用先搬上面的，还能顺手收锅盖。宽度 12–22 英寸可调，免工具组装。Amazon 价格常有小幅波动。<span class="product-source"><a class="link" href="https://www.amazon.com/Simple-Houseware-Compartments-Expandable-Organizer/dp/B0B6GZQ7YM" rel="noopener noreferrer" target="_blank">View at Amazon</a></span></p></div><dl class="facts"><div><dt>材质</dt><dd><bdi>金属分隔架 + 塑料底座</bdi></dd></div><div><dt>尺寸</dt><dd><bdi>宽 12"–22" 可调，深 9.5"，高 8.5"</bdi></dd></div><div><dt>颜色</dt><dd><bdi>白 / 黑，同价</bdi></dd></div></dl></div></article><article class="product is-card"><div class="product-media"><div aria-label="Photos of Expandable Kitchen Riser 可伸缩分层架" class="photos is-single" role="region"><div class="photo"><img alt="Yamazaki Home 白色可伸缩分层架，放在橱柜内使用" loading="lazy" src="/pot-rack/4.jpg"/></div></div><span class="tags"><span class="pill">4</span></span></div><div class="product-info"><div class="product-copy"><div class="product-line"><span class="product-name">Expandable Kitchen Riser 可伸缩分层架</span><span class="product-price"><bdi>$48</bdi></span></div><span class="product-brand">Yamazaki Home 山崎实业</span><p class="product-note">日本品牌，全钢，宽度 10.6–17.7 英寸可调，黑白两色。注意承重只有 11 磅（约 5 公斤），适合放小锅和平底锅，重锅不放上面。价格在四款里最高。<span class="product-source"><a class="link" href="https://theyamazakihome.com/products/tower-expandable-countertop-organizer-small" rel="noopener noreferrer" target="_blank">View at Yamazaki Home 官网</a></span></p></div><dl class="facts"><div><dt>材质</dt><dd><bdi>钢</bdi></dd></div><div><dt>尺寸</dt><dd><bdi>宽 10.6"–17.7"，深 7.87"，高 5.98"</bdi></dd></div><div><dt>承重</dt><dd><bdi>11 lb（约 5 kg）</bdi></dd></div></dl></div></article></section><footer class="closing">价格与库存核查于 2026 年 10 月 23 日，可能变动；适配你的柜子还需实测尺寸。</footer>
+</div>
+</body>
+</html>
