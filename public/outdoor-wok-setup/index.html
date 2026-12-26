@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>中式室外炒菜配套</title>
+<style>
+  :root {
+    --ink: #1c1a17;
+    --ink-2: #5c574f;
+    --hairline: #e3ded5;
+    --page: #faf8f4;
+    --card: #ffffff;
+    --accent: #8c3b22;
+    --note-bg: #eef3ea;
+    --note-border: #b8c9ae;
+    --warn-bg: #faf0e6;
+    --warn-border: #e0bd93;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--page);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    line-height: 1.75;
+    font-size: 16px;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 28px 20px 64px; }
+  header.page { padding: 24px 0 8px; }
+  header.page h1 { font-size: 30px; margin: 0 0 10px; line-height: 1.3; }
+  header.page .fact { color: var(--accent); font-size: 14px; margin: 0 0 8px; }
+  header.page .intro { color: var(--ink-2); margin: 0; }
+  figure.hero { margin: 24px 0 8px; }
+  figure.hero img { width: 100%; border-radius: 10px; display: block; }
+  figcaption, .caption { color: var(--ink-2); font-size: 13px; margin-top: 8px; }
+  section { margin-top: 40px; }
+  h2 { font-size: 21px; border-bottom: 1px solid var(--hairline); padding-bottom: 8px; }
+  ol.conclusion { padding-left: 22px; }
+  ol.conclusion li { margin-bottom: 8px; }
+  .row {
+    background: var(--card);
+    border: 1px solid var(--hairline);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+  }
+  .row .head { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+  .row .name { font-weight: 600; }
+  .row .num { color: var(--accent); font-weight: 600; margin-right: 6px; }
+  .row .value { color: var(--accent); font-size: 13px; white-space: nowrap; }
+  .row .detail { color: var(--ink-2); margin-top: 4px; font-size: 15px; }
+  dl.facts { margin: 0; }
+  dl.facts .fact-row {
+    background: var(--card);
+    border: 1px solid var(--hairline);
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-bottom: 10px;
+  }
+  dl.facts dt { font-weight: 600; display: inline; }
+  dl.facts dt::after { content: ":"; }
+  dl.facts dd { display: inline; margin: 0; color: var(--ink-2); }
+  .callout {
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    border: 1px solid;
+    font-size: 15px;
+  }
+  .callout .title { font-weight: 700; margin-bottom: 4px; }
+  .callout.note { background: var(--note-bg); border-color: var(--note-border); }
+  .callout.warning { background: var(--warn-bg); border-color: var(--warn-border); }
+  footer.closing { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--hairline); color: var(--ink-2); font-size: 13px; }
+  a { color: var(--accent); }
+</style>
+<style>
+  .wrap img { max-width: 100%; border-radius: 10px; display: block; }
+  .header h1, h1.title { font-size: 30px; line-height: 1.3; margin: 0 0 10px; }
+  p.fact { color: var(--accent); font-size: 14px; margin: 0 0 8px; }
+  p.intro { color: var(--ink-2); margin: 0; }
+  h2.group-heading { margin-bottom: 14px; }
+  p.group-label { color: var(--accent); font-size: 14px; margin: 0; }
+  .photos { display: flex; gap: 10px; overflow-x: auto; margin: 14px 0; align-items: flex-start; }
+  .photos > * { flex: 0 0 82%; margin: 0; }
+  .photos.is-single > * { flex-basis: 100%; }
+  .photos img, .photo img { width: 100%; max-height: 460px; object-fit: cover; }
+  .product, .recommendation { background: var(--card); border: 1px solid var(--hairline); border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+  .product-line { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-weight: 600; }
+  .product-price, .recommendation-eyebrow { color: var(--accent); }
+  .product-brand, .caption { color: var(--ink-2); font-size: 13px; display: block; }
+  .product-source { display: block; margin-top: 8px; }
+  .tags, .recommendation-meta { display: flex; gap: 8px; margin: 6px 0; font-size: 13px; color: var(--accent); font-weight: 600; }
+  .recommendation-title { font-size: 18px; margin: 4px 0; }
+  .recommendation-links a { display: inline-block; margin-right: 14px; }
+  dl.facts > div { padding: 8px 0; border-top: 1px solid var(--hairline); }
+  dl.facts dt { font-weight: 600; }
+  dl.facts dt::after { content: ":"; }
+  dl.facts dd { display: inline; margin: 0 0 0 4px; color: var(--ink-2); }
+  dl.facts dt { display: inline; }
+  aside.callout .strong { display: block; font-weight: 700; margin-bottom: 4px; }
+  aside.callout[data-tone="note"] { background: var(--note-bg); border-color: var(--note-border); }
+  aside.callout[data-tone="warning"] { background: var(--warn-bg); border-color: var(--warn-border); }
+  ol.steps { padding-left: 0; list-style: none; }
+  ol.steps li { margin-bottom: 8px; }
+  .step-n { color: var(--accent); font-weight: 700; margin-right: 8px; }
+  .table-scroll { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { border: 1px solid var(--hairline); padding: 8px; text-align: left; vertical-align: top; }
+  .cell-label, .visually-hidden { display: none; }
+  .back { font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<p class="back"><a href="/pages/">← 页面索引</a></p>
+<header class="header"><h1 class="title">中式室外炒菜配套</h1><p class="fact is-known">2026年11月23日核对</p><p class="intro">室外中式炒菜的一套搭配：炉子、炒锅、炒勺。炉子给两条路线——美国现货和淘宝集运；炒锅从实惠日常款到升级款；最后附北方冬天室外使用的注意事项。价格和链接核对于今天，查不到的参数（比如热负荷、进气规格）如实标注未知。</p></header><section class="group"><h2 class="group-heading">炉子：两条路线</h2><div class="recommendations"><section class="recommendation"><header class="recommendation-header"><div class="recommendation-meta"><span class="recommendation-number">1</span><p class="recommendation-eyebrow">省事路线 · 加州现货</p></div><h2 class="recommendation-title">Cooler Depot CW23 商用炒灶（16 孔）</h2></header><figure class="recommendation-photos"><div aria-label="Photos of Cooler Depot CW23 商用炒灶（16 孔）" class="photos is-single" role="region"><div class="photo"><img alt="Cooler Depot CW23 商用炒灶" loading="lazy" src="/outdoor-wok-setup/1.jpg"/></div></div><figcaption class="caption">Cooler Depot 商品图</figcaption></figure><div class="recommendation-content"><dl class="facts"><div><dt>价格</dt><dd><bdi>$165（官网今天显示有货）</bdi></dd></div><div><dt>炉头</dt><dd><bdi>16 孔喷气式</bdi></dd></div><div><dt>熄火保护</dt><dd><bdi>热电偶式</bdi></dd></div><div><dt>燃气</dt><dd><bdi>液化石油气（propane）</bdi></dd></div><div><dt>使用限制</dt><dd><bdi>仅限室外（页面原话）</bdi></dd></div></dl><p class="p">图省事的选择：加州 City of Industry 的公司，美国本地发货，省掉集运等待和跨境转运的麻烦。</p><aside class="callout" data-tone="warning"><span class="strong">热负荷未知</span><span>这款页面没写 BTU（热负荷），输出多大目前未知。运费另计（页面显示 $45 起）。</span></aside></div><footer class="recommendation-links"><a class="link" href="https://www.coolerdepotusa.com/products/details/105774/16-tips-commercial-chinese-wok-ranges-cw23" rel="noopener noreferrer" target="_blank">Cooler Depot 商品页</a></footer></section><section class="recommendation"><header class="recommendation-header"><div class="recommendation-meta"><span class="recommendation-number">2</span><p class="recommendation-eyebrow">淘宝集运路线 · ¥318 起</p></div><h2 class="recommendation-title">文武浅水槽猛火灶（带熄保）</h2></header><figure class="recommendation-photos"><div aria-label="Photos of 文武浅水槽猛火灶（带熄保）" class="photos is-single" role="region"><div class="photo"><img alt="淘宝文武浅水槽猛火灶" loading="lazy" src="/outdoor-wok-setup/2.jpg"/></div></div><figcaption class="caption">淘宝店铺图</figcaption></figure><div class="recommendation-content"><dl class="facts"><div><dt>页面现价</dt><dd><bdi>¥318 起（券后，今天显示）</bdi></dd></div><div><dt>推荐款</dt><dd><bdi>简易浅水槽文武灶 + 熄保【液化气】</bdi></dd></div><div><dt>熄火保护</dt><dd><bdi>热电偶</bdi></dd></div><div><dt>3C 证书编号</dt><dd><bdi>2024012404729154</bdi></dd></div></dl><p class="p">国内商用摊档用的猛火灶，价格便宜，带熄火保护。走集运运费另算，时效一般 4–6 周。</p></div><footer class="recommendation-links"><a class="link" href="https://item.taobao.com/item.htm?id=1075578459024" rel="noopener noreferrer" target="_blank">淘宝商品页</a></footer></section></div><div aria-label="两条路线对比" class="table-scroll" role="region" tabindex="0"><table class="table is-options is-stacking" style="--file-table-columns:3"><caption class="visually-hidden">两条路线对比</caption><thead><tr><th class="table-corner" scope="col"><span class="visually-hidden">Attribute</span></th><th scope="col" style="order:0"><span class="strong">CW23（加州现货）</span><span class="secondary">1</span></th><th scope="col" style="order:5"><span class="strong">淘宝猛火灶（集运）</span><span class="secondary">2</span></th></tr></thead><tbody><tr><th scope="row">到手价</th><td style="order:1"><span class="cell-label">到手价</span><bdi>$165 + 运费 $45 起</bdi></td><td style="order:6"><span class="cell-label">到手价</span><bdi>¥318 起 + 集运运费</bdi></td></tr><tr><th scope="row">到手时间</th><td style="order:2"><span class="cell-label">到手时间</span><bdi>下单时才能确认（未核实时效）</bdi></td><td style="order:7"><span class="cell-label">到手时间</span><bdi>集运一般 4–6 周</bdi></td></tr><tr><th scope="row">接气</th><td style="order:3"><span class="cell-label">接气</span><bdi>标称 propane 款；随附阀/管、进气压力、认证待下单前确认（未核实）</bdi></td><td style="order:8"><span class="cell-label">接气</span><bdi>要核对压力、转接头、垫片</bdi></td></tr><tr><th scope="row">售后</th><td style="order:4"><span class="cell-label">售后</span><bdi>美国本地</bdi></td><td style="order:9"><span class="cell-label">售后</span><bdi>跨境基本无售后</bdi></td></tr></tbody></table></div></section><section class="group"><h2 class="group-heading">炒锅：从够用到升级</h2><p class="p">日常够用选 Winco；想升级看臻三环、CCK 和山田，都是圆底熟铁/碳钢，配猛火灶出镬气。</p><div class="recommendations"><section class="recommendation"><header class="recommendation-header"><div class="recommendation-meta"><span class="recommendation-number">3</span><p class="recommendation-eyebrow">Costco Business Center · 约 $15</p></div><h2 class="recommendation-title">Winco 14 寸碳钢炒锅</h2></header><figure class="recommendation-photos"><div aria-label="Photos of Winco 14 寸碳钢炒锅" class="photos is-single" role="region"><div class="photo"><img alt="Winco 14 寸黑色碳钢炒锅" loading="lazy" src="/outdoor-wok-setup/3.jpg"/></div></div><figcaption class="caption">Costco 商品图</figcaption></figure><div class="recommendation-content"><dl class="facts"><div><dt>尺寸</dt><dd><bdi>14 寸圆底碳钢</bdi></dd></div><div><dt>参考价</dt><dd><bdi>约 $15（第三方记录 $14.99，以门店现价为准）</bdi></dd></div></dl><p class="p">上手反馈好用。商用食堂同款，皮实便宜，配猛火灶合适，养坏了也不心疼。</p></div><footer class="recommendation-links"><a class="link" href="https://www.costcobusinessdelivery.com/p/-/winco-14-carbon-steel-wok-black/100363131" rel="noopener noreferrer" target="_blank">Costco Business Delivery</a></footer></section><section class="recommendation"><header class="recommendation-header"><div class="recommendation-meta"><span class="recommendation-number">4</span><p class="recommendation-eyebrow">章丘铁锅 · 舌尖三同款</p></div><h2 class="recommendation-title">臻三环 名匠 32cm 古法烤蓝</h2></header><figure class="recommendation-photos"><div aria-label="Photos of 臻三环 名匠 32cm 古法烤蓝" class="photos is-single" role="region"><div class="photo"><img alt="臻三环名匠章丘铁锅宣传图：烤蓝铁锅配木盖和炒勺" loading="lazy" src="/outdoor-wok-setup/4.jpg"/></div></div><figcaption class="caption">臻三环宣传图</figcaption></figure><div class="recommendation-content"><dl class="facts"><div><dt>推荐款</dt><dd><bdi>名匠 盛泽 32cm 古法烤蓝，铁柄</bdi></dd></div><div><dt>页面现价</dt><dd><bdi>¥999 起（名匠清仓款，今天显示）</bdi></dd></div></dl><p class="p">上过舌尖三的章丘铁锅，手工锻打。圆底配猛火灶正好；室内玻璃电炉用不了它。国内淘宝买再集运，比海外渠道便宜。</p></div><footer class="recommendation-links"><a class="link" href="https://detail.tmall.com/item.htm?id=1086996318985" rel="noopener noreferrer" target="_blank">天猫旗舰店商品页</a></footer></section><section class="recommendation"><header class="recommendation-header"><div class="recommendation-meta"><span class="recommendation-number">5</span><p class="recommendation-eyebrow">香港百年老店 · 手打熟铁</p></div><h2 class="recommendation-title">陈枝记 CCK 熟铁炒锅</h2></header><figure class="recommendation-photos"><div aria-label="Photos of 陈枝记 CCK 熟铁炒锅" class="photos is-single" role="region"><div class="photo"><img alt="陈枝记熟铁炒锅" loading="lazy" src="/outdoor-wok-setup/5.jpg"/></div></div><figcaption class="caption">淘宝代购页面图</figcaption></figure><div class="recommendation-content"><dl class="facts"><div><dt>官网型号</dt><dd><bdi>单柄 13–16 寸、双耳 14–32 寸，另有平底款</bdi></dd></div><div><dt>淘宝代购参考价</dt><dd><bdi>¥104–205（今天搜到的）</bdi></dd></div><div><dt>购买渠道</dt><dd><bdi>香港官网（邮件/电话）、京东旗舰店、淘宝代购</bdi></dd></div></dl><p class="p">推荐的升级款。香港上海街老店，熟铁薄锅，锅气派的标准答案之一。</p><aside class="callout" data-tone="warning"><span class="strong">认准正品</span><span>淘宝搜「陈枝记」会混出仿名「陈枝支记」。走官网或京东「陳枝記厨具旗舰店」更稳。</span></aside></div><footer class="recommendation-links"><a class="link" href="http://www.chanchikee.com/" rel="noopener noreferrer" target="_blank">CCK 官网</a><a class="link" href="https://chenzhiji.jd.com/" rel="noopener noreferrer" target="_blank">京东旗舰店</a></footer></section><section class="recommendation"><header class="recommendation-header"><div class="recommendation-meta"><span class="recommendation-number">6</span><p class="recommendation-eyebrow">日本 · 口碑款</p></div><h2 class="recommendation-title">山田工业所 Yamada 手打铁锅</h2></header><figure class="recommendation-photos"><div aria-label="Photos of 山田工业所 Yamada 手打铁锅" class="photos is-single" role="region"><div class="photo"><img alt="山田工业所手打熟铁圆底炒锅" loading="lazy" src="/outdoor-wok-setup/6.jpg"/></div></div><figcaption class="caption">Globalkitchen Japan 商品图</figcaption></figure><div class="recommendation-content"><dl class="facts"><div><dt>工艺</dt><dd><bdi>1.2mm 手打熟铁圆底</bdi></dd></div><div><dt>尺寸</dt><dd><bdi>27–45cm 多档</bdi></dd></div><div><dt>参考价</dt><dd><bdi>¥7,370–8,910 日元（约 $50–60，未含国际运费）</bdi></dd></div></dl><p class="p">据说是手打铁锅里的好口碑款，但没有实际上手经验，按口碑排在后面。</p></div><footer class="recommendation-links"><a class="link" href="https://www.globalkitchenjapan.com/products/yamada-hammered-iron-round-bottom-wok-1-2mm" rel="noopener noreferrer" target="_blank">Globalkitchen Japan</a><a class="link" href="https://www.amazon.com/Yamada-Industrial-Office-Iron-Wok/dp/B003NKIZH4" rel="noopener noreferrer" target="_blank">Amazon 美国</a></footer></section></div></section><section class="group"><h2 class="group-heading">炒勺</h2><div class="recommendations"><section class="recommendation"><header class="recommendation-header"><div class="recommendation-meta"><span class="recommendation-number">7</span><p class="recommendation-eyebrow">配 14 寸锅用 4–6 两</p></div><h2 class="recommendation-title">陈枝记 CCK 不锈钢炒勺（炒壳）</h2></header><figure class="recommendation-photos"><div aria-label="Photos of 陈枝记 CCK 不锈钢炒勺（炒壳）" class="photos is-single" role="region"><div class="photo"><img alt="陈枝记不锈钢炒勺与锅铲" loading="lazy" src="/outdoor-wok-setup/7.jpg"/></div></div><figcaption class="caption">淘宝代购页面图</figcaption></figure><div class="recommendation-content"><dl class="facts"><div><dt>官网型号</dt><dd><bdi>4 两（38cm）到 12 两（50cm）</bdi></dd></div><div><dt>淘宝代购参考价</dt><dd><bdi>¥35–39（今天搜到的）</bdi></dd></div><div><dt>建议尺寸</dt><dd><bdi>家用 14 寸锅一般配 4–6 两</bdi></dd></div></dl><p class="p">和 CCK 锅同厂的长木柄炒壳，配 14 寸锅用 4–6 两顺手；要更大的锅再往上配。</p></div><footer class="recommendation-links"><a class="link" href="http://www.chanchikee.com/Chinese%20Kitchen.html" rel="noopener noreferrer" target="_blank">CCK 官网厨具页（型号表）</a><a class="link" href="https://s.taobao.com/search?q=%E9%99%88%E6%9E%9D%E8%AE%B0%E7%82%92%E5%8B%BA" rel="noopener noreferrer" target="_blank">淘宝搜「陈枝记炒勺」</a></footer></section></div></section><section class="group"><h2 class="group-heading">北方冬天室外用，注意这几条</h2><ol class="steps"><li><span class="step-n">1</span><span>位置第一：带顶棚的门廊、车库都不行。丙烷炉要在完全开放、离门窗和可燃物远的地方用。</span></li><li><span class="step-n">2</span><span>低温掉压：天冷丙烷气化慢，20 磅罐大火下可能供不上。保持罐满、别让罐吹冷风；火变小先怀疑罐。</span></li><li><span class="step-n">3</span><span>防风：挡风板围炉头可以，别把气罐围进去。</span></li><li><span class="step-n">4</span><span>接气：从国内买的灶具，收货先核对铭牌额定压力和进气口，确认转接头和垫片与美标 propane 匹配，再点火。</span></li><li><span class="step-n">5</span><span>养锅：冬天用完烤干、抹一层油，收回室内放，防锈。</span></li></ol></section><footer class="closing">价格与库存为 2026年11月23日 各商品页显示；淘宝、天猫链接要登录才能看详情。这页只做推荐整理。</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>聚火炉对比</title>
+<style>
+  :root {
+    --ink: #1c1a17;
+    --ink-2: #5c574f;
+    --hairline: #e3ded5;
+    --page: #faf8f4;
+    --card: #ffffff;
+    --accent: #8c3b22;
+    --note-bg: #eef3ea;
+    --note-border: #b8c9ae;
+    --warn-bg: #faf0e6;
+    --warn-border: #e0bd93;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--page);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    line-height: 1.75;
+    font-size: 16px;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 28px 20px 64px; }
+  header.page { padding: 24px 0 8px; }
+  header.page h1 { font-size: 30px; margin: 0 0 10px; line-height: 1.3; }
+  header.page .fact { color: var(--accent); font-size: 14px; margin: 0 0 8px; }
+  header.page .intro { color: var(--ink-2); margin: 0; }
+  figure.hero { margin: 24px 0 8px; }
+  figure.hero img { width: 100%; border-radius: 10px; display: block; }
+  figcaption, .caption { color: var(--ink-2); font-size: 13px; margin-top: 8px; }
+  section { margin-top: 40px; }
+  h2 { font-size: 21px; border-bottom: 1px solid var(--hairline); padding-bottom: 8px; }
+  ol.conclusion { padding-left: 22px; }
+  ol.conclusion li { margin-bottom: 8px; }
+  .row {
+    background: var(--card);
+    border: 1px solid var(--hairline);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+  }
+  .row .head { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+  .row .name { font-weight: 600; }
+  .row .num { color: var(--accent); font-weight: 600; margin-right: 6px; }
+  .row .value { color: var(--accent); font-size: 13px; white-space: nowrap; }
+  .row .detail { color: var(--ink-2); margin-top: 4px; font-size: 15px; }
+  dl.facts { margin: 0; }
+  dl.facts .fact-row {
+    background: var(--card);
+    border: 1px solid var(--hairline);
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-bottom: 10px;
+  }
+  dl.facts dt { font-weight: 600; display: inline; }
+  dl.facts dt::after { content: ":"; }
+  dl.facts dd { display: inline; margin: 0; color: var(--ink-2); }
+  .callout {
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    border: 1px solid;
+    font-size: 15px;
+  }
+  .callout .title { font-weight: 700; margin-bottom: 4px; }
+  .callout.note { background: var(--note-bg); border-color: var(--note-border); }
+  .callout.warning { background: var(--warn-bg); border-color: var(--warn-border); }
+  footer.closing { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--hairline); color: var(--ink-2); font-size: 13px; }
+  a { color: var(--accent); }
+</style>
+<style>
+  .wrap img { max-width: 100%; border-radius: 10px; display: block; }
+  .header h1, h1.title { font-size: 30px; line-height: 1.3; margin: 0 0 10px; }
+  p.fact { color: var(--accent); font-size: 14px; margin: 0 0 8px; }
+  p.intro { color: var(--ink-2); margin: 0; }
+  h2.group-heading { margin-bottom: 14px; }
+  p.group-label { color: var(--accent); font-size: 14px; margin: 0; }
+  .photos { display: flex; gap: 10px; overflow-x: auto; margin: 14px 0; align-items: flex-start; }
+  .photos > * { flex: 0 0 82%; margin: 0; }
+  .photos.is-single > * { flex-basis: 100%; }
+  .photos img, .photo img { width: 100%; max-height: 460px; object-fit: cover; }
+  .product, .recommendation { background: var(--card); border: 1px solid var(--hairline); border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+  .product-line { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-weight: 600; }
+  .product-price, .recommendation-eyebrow { color: var(--accent); }
+  .product-brand, .caption { color: var(--ink-2); font-size: 13px; display: block; }
+  .product-source { display: block; margin-top: 8px; }
+  .tags, .recommendation-meta { display: flex; gap: 8px; margin: 6px 0; font-size: 13px; color: var(--accent); font-weight: 600; }
+  .recommendation-title { font-size: 18px; margin: 4px 0; }
+  .recommendation-links a { display: inline-block; margin-right: 14px; }
+  dl.facts > div { padding: 8px 0; border-top: 1px solid var(--hairline); }
+  dl.facts dt { font-weight: 600; }
+  dl.facts dt::after { content: ":"; }
+  dl.facts dd { display: inline; margin: 0 0 0 4px; color: var(--ink-2); }
+  dl.facts dt { display: inline; }
+  aside.callout .strong { display: block; font-weight: 700; margin-bottom: 4px; }
+  aside.callout[data-tone="note"] { background: var(--note-bg); border-color: var(--note-border); }
+  aside.callout[data-tone="warning"] { background: var(--warn-bg); border-color: var(--warn-border); }
+  ol.steps { padding-left: 0; list-style: none; }
+  ol.steps li { margin-bottom: 8px; }
+  .step-n { color: var(--accent); font-weight: 700; margin-right: 8px; }
+  .table-scroll { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { border: 1px solid var(--hairline); padding: 8px; text-align: left; vertical-align: top; }
+  .cell-label, .visually-hidden { display: none; }
+  .back { font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<p class="back"><a href="/pages/">← 页面索引</a></p>
+<header class="header"><h1 class="title">聚火炉对比：PowerFlamer 与 Concord</h1><p class="fact">美国购买 · 2026年10月25日核对</p><p class="intro">目标是把火集中到圆底锅，不是标称 BTU 更高。两套都带架，但升级价值不一样。</p></header><section class="group"><h2 class="group-heading">两个值得比较的方向</h2><article class="product is-card"><div class="product-media"><div aria-label="Photos of PowerFlamer 160 · 长腿电子点火版" class="photos is-single" role="region"><div class="photo"><img alt="PowerFlamer 160 电子点火长腿炉，未加稳定脚" loading="lazy" src="/outdoor-wok-burners/1.jpg"/></div></div><span class="tags"><span class="pill is-pick">1</span><span class="badge">My pick</span></span></div><div class="product-info"><div class="product-copy"><div class="product-line"><span class="product-name">PowerFlamer 160 · 长腿电子点火版</span><span class="product-price"><bdi>$189.98</bdi></span></div><span class="product-brand">Outdoorstirfry · 铸铁聚火炉 · 0–160,000 BTU/h · 30英寸高</span><p class="product-note">首选：真正针对圆底炒锅设计的升级。比下面的整套贵 $40，但有挡火结构、炉边调火和点火功能。Kenji 的实测首选属于这个 160 系列；不是对今天全部新版配置的逐一测试。<span class="product-source"><a class="link" href="https://outdoorstirfry.com/product/powerflamer-propane-160-long-lead-time/" rel="noopener noreferrer" target="_blank">View at Outdoorstirfry 官方</a></span></p></div><dl class="facts"><div><dt>所列配置</dt><dd><bdi>长腿＋电子点火＋大气罐接口；不含稳定脚、罩子或脚踏。</bdi></dd></div><div><dt>32cm 圆底锅</dt><dd><bdi>厂家 FAQ 说 160 系列可用 12英寸锅。约12.6英寸（32cm）的锅是合理候选，但仍需核对具体锅形、木柄离火位置。</bdi></dd></div><div><dt>支架与稳定性</dt><dd><bdi>原配可拆长腿，炉高30英寸（约76cm）。颠锅建议加稳定脚，另加 $40；图为未加版本。</bdi></dd></div><div><dt>到货与运费</dt><dd><bdi>当前网页为预订，约1–3周发货，另加运输时间。运费另计，最终税运费未核算。</bdi></dd></div><div><dt>使用与维护</dt><dd><bdi>仅户外使用；从小火练起。保持干燥、防雨防锈。厂家建议备长柄点火器，电子点火不保证每次可靠。</bdi></dd></div><div><dt>退货</dt><dd><bdi>收货30天内，须未使用、原包装；退运费自付。</bdi></dd></div></dl></div></article><article class="product is-card"><div class="product-media"><div aria-label="Photos of Wok Block＋Block Station 整套" class="photos is-single" role="region"><div class="photo"><img alt="Concord Wok Block 与原厂 Block Station 支架整套" loading="lazy" src="/outdoor-wok-burners/2.jpg"/></div></div><span class="tags"><span class="pill">2</span></span></div><div class="product-info"><div class="product-copy"><div class="product-line"><span class="product-name">Wok Block＋Block Station 整套</span><span class="product-price"><bdi>$149.98</bdi></span></div><span class="product-brand">Concord · 铸铁10喷嘴炉头＋钢架 · 45,000 BTU/h</span><p class="product-note">预算更低、带备料台和下层架的现成方案，但不是照片中那种锥形炉体。不能确定它是更好用的升级：真人用户提到调小火易熄、重找打火机，以及个别锅形下黄火和燃烧问题。<span class="product-source"><a class="link" href="https://concord-cookware.com/collections/bundles/products/the-wok-block-burner-the-block-station-bundle" rel="noopener noreferrer" target="_blank">View at Concord 官方</a></span></p></div><dl class="facts"><div><dt>所列配置</dt><dd><bdi>The Wok Block 炉＋The Block Station 原厂架，含高压调压器和软管。不是普通 Block Burner。</bdi></dd></div><div><dt>32cm 圆底锅</dt><dd><bdi>厂家说明炉架适合至少9.5英寸锅，32cm满足标称范围；最终锅底落座与通风仍须检查。</bdi></dd></div><div><dt>材质与高度</dt><dd><bdi>铸铁炉头、黄铜喷嘴、粉末涂层钢架。架高26.63英寸，炉高6.5英寸；装上后锅位更高。</bdi></dd></div><div><dt>到货与运费</dt><dd><bdi>当前商品目录显示有货。美国本土48州免普通运费，处理后通常2–5工作日运输，非到货保证；税另计。</bdi></dd></div><div><dt>使用与维护</dt><dd><bdi>仅户外；无电子点火。保持进气通畅、防雨防锈。出现持续黄火、熏黑或火焰回窜应停用排查。</bdi></dd></div><div><dt>退货</dt><dd><bdi>收货30天内，原包装及配件；自行购买退货标签，缺件或包装差可能收最高20%费用。</bdi></dd></div></dl></div></article></section><section class="group"><h2 class="group-heading">我的建议</h2><p class="p">想要锥形聚火体验，选 1 号。若常颠锅，把稳定脚一起算进去，电子点火长腿套装为 $229.98，另加税运费。</p><p class="p">更省一点的同系列：长腿手动点火、大气罐接口、无稳定脚/罩子/脚踏为 $169.98；加稳定脚为 $209.98。它不是上图的电子点火配置，购买时不要选错。</p><aside class="callout" data-tone="note"><span class="strong">32cm 锅的最后一道核对</span><span>厂家历史资料对小锅有过木柄受热提醒。下单前应让厂家确认当前支撑圈与 32cm 圆底锅的搭配，尤其木柄离火距离。不为了火力把锅或把手暴露在包围火里。家用炒菜不用开到满火。</span></aside></section><section class="group"><h2 class="group-heading">依据与需要保留的疑点</h2><p class="p"><a class="link" href="https://www.seriouseats.com/outdoor-wok-burner-review" rel="noopener noreferrer" target="_blank">Kenji / Serious Eats 实测</a>：更重要的是火焰集中位置、挡火与调火，不是最大的 BTU 数。PowerFlamer 获首选，腿架是其弱项之一。</p><p class="p"><a class="link" href="https://www.reddit.com/r/wok/comments/1jt1nm9/concord_wok_block_not_working/" rel="noopener noreferrer" target="_blank">Concord 使用问题</a> · <a class="link" href="https://www.reddit.com/r/wok/comments/1fhrjeg/need_suggestion_on_my_new_outdoor_wok_burner_setup/" rel="noopener noreferrer" target="_blank">小火与点火的真人反馈</a>。这些是个体经验，不等于每台都有故障，也没有用自动评论机器人评分做质量结论。</p><p class="p"><a class="link" href="https://outdoorstirfry.com/refund-returns/" rel="noopener noreferrer" target="_blank">PowerFlamer 运送与退货</a> · <a class="link" href="https://concord-cookware.com/pages/shipping-information" rel="noopener noreferrer" target="_blank">Concord 运送</a> · <a class="link" href="https://concord-cookware.com/pages/returns-exchanges" rel="noopener noreferrer" target="_blank">Concord 退货</a>。</p><p class="p">价格为核对时的商品价，非含税到手价。PowerFlamer 2021年旧FAQ仍写6–12个月；当前商品页写1–3周发货，以上采用当前页面。两家照片均来自官方；这次未联系商家。</p></section><footer class="closing">价格于 2026年10月25日核对，可能已经变动。</footer>
+</div>
+</body>
+</html>

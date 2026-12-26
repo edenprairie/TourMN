@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>淘宝海运收货清单</title>
+<style>
+  :root {
+    --ink: #1c1a17;
+    --ink-2: #5c574f;
+    --hairline: #e3ded5;
+    --page: #faf8f4;
+    --card: #ffffff;
+    --accent: #8c3b22;
+    --note-bg: #eef3ea;
+    --note-border: #b8c9ae;
+    --warn-bg: #faf0e6;
+    --warn-border: #e0bd93;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--page);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    line-height: 1.75;
+    font-size: 16px;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 28px 20px 64px; }
+  header.page { padding: 24px 0 8px; }
+  header.page h1 { font-size: 30px; margin: 0 0 10px; line-height: 1.3; }
+  header.page .fact { color: var(--accent); font-size: 14px; margin: 0 0 8px; }
+  header.page .intro { color: var(--ink-2); margin: 0; }
+  figure.hero { margin: 24px 0 8px; }
+  figure.hero img { width: 100%; border-radius: 10px; display: block; }
+  figcaption, .caption { color: var(--ink-2); font-size: 13px; margin-top: 8px; }
+  section { margin-top: 40px; }
+  h2 { font-size: 21px; border-bottom: 1px solid var(--hairline); padding-bottom: 8px; }
+  ol.conclusion { padding-left: 22px; }
+  ol.conclusion li { margin-bottom: 8px; }
+  .row {
+    background: var(--card);
+    border: 1px solid var(--hairline);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+  }
+  .row .head { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+  .row .name { font-weight: 600; }
+  .row .num { color: var(--accent); font-weight: 600; margin-right: 6px; }
+  .row .value { color: var(--accent); font-size: 13px; white-space: nowrap; }
+  .row .detail { color: var(--ink-2); margin-top: 4px; font-size: 15px; }
+  dl.facts { margin: 0; }
+  dl.facts .fact-row {
+    background: var(--card);
+    border: 1px solid var(--hairline);
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-bottom: 10px;
+  }
+  dl.facts dt { font-weight: 600; display: inline; }
+  dl.facts dt::after { content: ":"; }
+  dl.facts dd { display: inline; margin: 0; color: var(--ink-2); }
+  .callout {
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    border: 1px solid;
+    font-size: 15px;
+  }
+  .callout .title { font-weight: 700; margin-bottom: 4px; }
+  .callout.note { background: var(--note-bg); border-color: var(--note-border); }
+  .callout.warning { background: var(--warn-bg); border-color: var(--warn-border); }
+  footer.closing { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--hairline); color: var(--ink-2); font-size: 13px; }
+  a { color: var(--accent); }
+</style>
+<style>
+  .wrap img { max-width: 100%; border-radius: 10px; display: block; }
+  .header h1, h1.title { font-size: 30px; line-height: 1.3; margin: 0 0 10px; }
+  p.fact { color: var(--accent); font-size: 14px; margin: 0 0 8px; }
+  p.intro { color: var(--ink-2); margin: 0; }
+  h2.group-heading { margin-bottom: 14px; }
+  p.group-label { color: var(--accent); font-size: 14px; margin: 0; }
+  .photos { display: flex; gap: 10px; overflow-x: auto; margin: 14px 0; align-items: flex-start; }
+  .photos > * { flex: 0 0 82%; margin: 0; }
+  .photos.is-single > * { flex-basis: 100%; }
+  .photos img, .photo img { width: 100%; max-height: 460px; object-fit: cover; }
+  .product, .recommendation { background: var(--card); border: 1px solid var(--hairline); border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+  .product-line { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-weight: 600; }
+  .product-price, .recommendation-eyebrow { color: var(--accent); }
+  .product-brand, .caption { color: var(--ink-2); font-size: 13px; display: block; }
+  .product-source { display: block; margin-top: 8px; }
+  .tags, .recommendation-meta { display: flex; gap: 8px; margin: 6px 0; font-size: 13px; color: var(--accent); font-weight: 600; }
+  .recommendation-title { font-size: 18px; margin: 4px 0; }
+  .recommendation-links a { display: inline-block; margin-right: 14px; }
+  dl.facts > div { padding: 8px 0; border-top: 1px solid var(--hairline); }
+  dl.facts dt { font-weight: 600; }
+  dl.facts dt::after { content: ":"; }
+  dl.facts dd { display: inline; margin: 0 0 0 4px; color: var(--ink-2); }
+  dl.facts dt { display: inline; }
+  aside.callout .strong { display: block; font-weight: 700; margin-bottom: 4px; }
+  aside.callout[data-tone="note"] { background: var(--note-bg); border-color: var(--note-border); }
+  aside.callout[data-tone="warning"] { background: var(--warn-bg); border-color: var(--warn-border); }
+  ol.steps { padding-left: 0; list-style: none; }
+  ol.steps li { margin-bottom: 8px; }
+  .step-n { color: var(--accent); font-weight: 700; margin-right: 8px; }
+  .table-scroll { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { border: 1px solid var(--hairline); padding: 8px; text-align: left; vertical-align: top; }
+  .cell-label, .visually-hidden { display: none; }
+  .back { font-size: 14px; }
+</style>
+<style>
+  ul.check { list-style: none; padding: 0; }
+  ul.check li { border-top: 1px solid var(--hairline); }
+  ul.check label { display: flex; gap: 12px; padding: 12px 0; align-items: flex-start; cursor: pointer; }
+  ul.check input { width: 20px; height: 20px; margin: 4px 0 0; flex: none; }
+  ul.check .n { flex: 1; font-weight: 600; }
+  ul.check small { display: block; font-weight: 400; color: var(--ink-2); font-size: 13px; }
+  ul.check .pr { color: var(--accent); white-space: nowrap; }
+  ul.check input:checked ~ .n { text-decoration: line-through; opacity: .5; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<p class="back"><a href="/pages/">← 页面索引</a></p>
+<h1 class="title">淘宝海运收货清单</h1><p class="intro">2026年10–12月的淘宝订单，经集运海运到美国。到货后逐项打勾核对，勾选只保存在本机浏览器。运单号、仓库地址和收件信息不在本页。状态截至 2026年12月19日。</p><section><h2>顺励第一箱（15 件）</h2><p class="caption">11月6日截单，23kg，运费 ¥575。12月4日送达，开箱核对全部到齐。</p><ul class="check"><li><label><input type="checkbox" data-k="s1-0"><span class="n">章丘铁锅 名匠款<small>盛泽 32cm 古法烤蓝（铁把）</small></span><span class="pr">¥997.00</span></label></li><li><label><input type="checkbox" data-k="s1-1"><span class="n">天然竹锅刷<small>斜口 1个装</small></span><span class="pr">¥2.90</span></label></li><li><label><input type="checkbox" data-k="s1-2"><span class="n">章丘铁锅 平底锅<small>木把手 32cm</small></span><span class="pr">¥219.00</span></label></li><li><label><input type="checkbox" data-k="s1-3"><span class="n">老式竹锅刷<small>经典款 3个装</small></span><span class="pr">¥5.30</span></label></li><li><label><input type="checkbox" data-k="s1-4"><span class="n">304不锈钢滤网漏勺<small>大号 100目 细密滤网</small></span><span class="pr">¥4.80</span></label></li><li><label><input type="checkbox" data-k="s1-5"><span class="n">电饼铛 110V 美标<small>双面加热 加深盘可拆洗 三脚插头</small></span><span class="pr">¥288.00</span></label></li><li><label><input type="checkbox" data-k="s1-6"><span class="n">熟铁加长铲勺套装<small>铁铲 + 铁勺</small></span><span class="pr">¥101.00</span></label></li><li><label><input type="checkbox" data-k="s1-7"><span class="n">天然椰棕刷<small>2个装</small></span><span class="pr">¥4.39</span></label></li><li><label><input type="checkbox" data-k="s1-8"><span class="n">食用油壶<small>喷倒两用 · 柠檬绿 470ML</small></span><span class="pr">¥1.90</span></label></li><li><label><input type="checkbox" data-k="s1-9"><span class="n">木制圆形饺子器<small>家用擀/压皮器</small></span><span class="pr">¥8.50</span></label></li><li><label><input type="checkbox" data-k="s1-10"><span class="n">大马士革切肉切片刀<small>厨房料理刀 001</small></span><span class="pr">¥58.00</span></label></li><li><label><input type="checkbox" data-k="s1-11"><span class="n">砍切两用厨师刀<small>切肉切菜砍切两用</small></span><span class="pr">¥68.00</span></label></li><li><label><input type="checkbox" data-k="s1-12"><span class="n">高压雾化喷油壶<small>喷倒两用 · 皓月白 470ml</small></span><span class="pr">¥5.99</span></label></li><li><label><input type="checkbox" data-k="s1-13"><span class="n">Selkirk Boomstik 球拍<small>更换件 · 不计价</small></span><span class="pr">¥0.00</span></label></li><li><label><input type="checkbox" data-k="s1-14"><span class="n">匹克球鞋<small>不计价</small></span><span class="pr">¥0.00</span></label></li></ul></section><section><h2>顺励第二批（2 件）</h2><p class="caption">11月20日截单，运费 ¥23。12月19日送达代收点，待取货核对。</p><ul class="check"><li><label><input type="checkbox" data-k="s2-0"><span class="n">自粘式皮革修补贴<small>黑色 · 50×137cm</small></span><span class="pr">¥9.90</span></label></li><li><label><input type="checkbox" data-k="s2-1"><span class="n">丁腈家务手套<small>法式苹果款 · S码 1双（四季通用，赠挂钩）</small></span><span class="pr">¥29.90</span></label></li></ul></section><section><h2>盛优批次（11 件）</h2><p class="caption">海运费 ¥459。12月16日送达，待开箱核对。</p><ul class="check"><li><label><input type="checkbox" data-k="sy-0"><span class="n">商用猛火灶<small>液化气单灶 · 简易浅水槽文武灶 + 熄保</small></span><span class="pr">¥298.00</span></label></li><li><label><input type="checkbox" data-k="sy-1"><span class="n">泼油锅<small>14cm · 木柄</small></span><span class="pr">¥144.00</span></label></li><li><label><input type="checkbox" data-k="sy-2"><span class="n">洗碗手套<small>组合装 3双</small></span><span class="pr">¥29.70</span></label></li><li><label><input type="checkbox" data-k="sy-3"><span class="n">纯钛筷子<small>2双装</small></span><span class="pr">¥17.80</span></label></li><li><label><input type="checkbox" data-k="sy-4"><span class="n">黄铜内丝接头<small>内丝4分转 SAE 3/8 · 2个（单价 ¥8.72）</small></span><span class="pr">¥17.43</span></label></li><li><label><input type="checkbox" data-k="sy-5"><span class="n">升级S钩弹簧扣<small>银色 · 10个装</small></span><span class="pr">¥8.59</span></label></li><li><label><input type="checkbox" data-k="sy-6"><span class="n">皮革修补贴<small>黑色 · 30cm宽 × 1米</small></span><span class="pr">¥5.40</span></label></li><li><label><input type="checkbox" data-k="sy-7"><span class="n">指甲剪套装<small>10件套</small></span><span class="pr">¥5.00</span></label></li><li><label><input type="checkbox" data-k="sy-8"><span class="n">不锈钢泼油小锅<small>实木手柄 · 300ml</small></span><span class="pr">¥4.40</span></label></li><li><label><input type="checkbox" data-k="sy-9"><span class="n">橡胶垫片<small>4分 · M11×19×2.4mm · 10个</small></span><span class="pr">¥4.50</span></label></li><li><label><input type="checkbox" data-k="sy-10"><span class="n">双S型不锈钢挂钩<small>5个装</small></span><span class="pr">¥3.91</span></label></li></ul></section><section><h2>顺励第三批（7 件）</h2><p class="caption">12月4日截单，发货申请已提交。最后一件（拉链钳子）的批次待确认。</p><ul class="check"><li><label><input type="checkbox" data-k="s3-0"><span class="n">304不锈钢定量勺<small>5g · 25×3.8cm · 2个（单价 ¥5.79）</small></span><span class="pr">¥11.58</span></label></li><li><label><input type="checkbox" data-k="s3-1"><span class="n">304不锈钢调味罐<small>12cm 带盖 · 特厚 · 2个（单价 ¥14.00）</small></span><span class="pr">¥28.00</span></label></li><li><label><input type="checkbox" data-k="s3-2"><span class="n">304特厚不锈钢配菜盆<small>12cm · 4个（单价 ¥5.16）</small></span><span class="pr">¥20.64</span></label></li><li><label><input type="checkbox" data-k="s3-3"><span class="n">港式锻打炒勺<small>10两勺 · 304不锈钢 · 1个</small></span><span class="pr">¥94.00</span></label></li><li><label><input type="checkbox" data-k="s3-4"><span class="n">304不锈钢方形调味罐<small>12cm 带盖 · 双耳款 · 4个（单价 ¥18.70）</small></span><span class="pr">¥74.80</span></label></li><li><label><input type="checkbox" data-k="s3-5"><span class="n">304不锈钢盆<small>18cm 加厚 · 4个（单价 ¥13.26）</small></span><span class="pr">¥53.04</span></label></li><li><label><input type="checkbox" data-k="s3-6"><span class="n">拉链钳子<small>304不锈钢 · 1个</small></span><span class="pr">¥23.88</span></label></li></ul></section><section><h2>顺励第四批（2 件）</h2><p class="caption">原定12月18日截单，已顺延到下一批，新日期未定。</p><ul class="check"><li><label><input type="checkbox" data-k="s4-0"><span class="n">家用菜刀<small>切肉切菜 · 锋利耐用 · 1把</small></span><span class="pr">¥78.00</span></label></li><li><label><input type="checkbox" data-k="s4-1"><span class="n">铁锅二次开锅打磨工具<small>打磨器 + 打磨片 10片 · 高效开锅 · 1套</small></span><span class="pr">¥16.90</span></label></li></ul></section><script>
+document.querySelectorAll('input[data-k]').forEach(function (c) {
+  var k = 'ship-check-' + c.dataset.k;
+  try { c.checked = localStorage.getItem(k) === '1'; } catch (e) {}
+  c.addEventListener('change', function () { try { localStorage.setItem(k, c.checked ? '1' : '0'); } catch (e) {} });
+});
+</script>
+</div>
+</body>
+</html>

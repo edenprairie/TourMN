@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Serving food on slate</title>
+<style>
+  :root {
+    --ink: #1c1a17;
+    --ink-2: #5c574f;
+    --hairline: #e3ded5;
+    --page: #faf8f4;
+    --card: #ffffff;
+    --accent: #8c3b22;
+    --note-bg: #eef3ea;
+    --note-border: #b8c9ae;
+    --warn-bg: #faf0e6;
+    --warn-border: #e0bd93;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--page);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    line-height: 1.75;
+    font-size: 16px;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 28px 20px 64px; }
+  header.page { padding: 24px 0 8px; }
+  header.page h1 { font-size: 30px; margin: 0 0 10px; line-height: 1.3; }
+  header.page .fact { color: var(--accent); font-size: 14px; margin: 0 0 8px; }
+  header.page .intro { color: var(--ink-2); margin: 0; }
+  figure.hero { margin: 24px 0 8px; }
+  figure.hero img { width: 100%; border-radius: 10px; display: block; }
+  figcaption, .caption { color: var(--ink-2); font-size: 13px; margin-top: 8px; }
+  section { margin-top: 40px; }
+  h2 { font-size: 21px; border-bottom: 1px solid var(--hairline); padding-bottom: 8px; }
+  ol.conclusion { padding-left: 22px; }
+  ol.conclusion li { margin-bottom: 8px; }
+  .row {
+    background: var(--card);
+    border: 1px solid var(--hairline);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+  }
+  .row .head { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+  .row .name { font-weight: 600; }
+  .row .num { color: var(--accent); font-weight: 600; margin-right: 6px; }
+  .row .value { color: var(--accent); font-size: 13px; white-space: nowrap; }
+  .row .detail { color: var(--ink-2); margin-top: 4px; font-size: 15px; }
+  dl.facts { margin: 0; }
+  dl.facts .fact-row {
+    background: var(--card);
+    border: 1px solid var(--hairline);
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-bottom: 10px;
+  }
+  dl.facts dt { font-weight: 600; display: inline; }
+  dl.facts dt::after { content: ":"; }
+  dl.facts dd { display: inline; margin: 0; color: var(--ink-2); }
+  .callout {
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    border: 1px solid;
+    font-size: 15px;
+  }
+  .callout .title { font-weight: 700; margin-bottom: 4px; }
+  .callout.note { background: var(--note-bg); border-color: var(--note-border); }
+  .callout.warning { background: var(--warn-bg); border-color: var(--warn-border); }
+  footer.closing { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--hairline); color: var(--ink-2); font-size: 13px; }
+  a { color: var(--accent); }
+</style>
+<style>
+  .wrap img { max-width: 100%; border-radius: 10px; display: block; }
+  .header h1, h1.title { font-size: 30px; line-height: 1.3; margin: 0 0 10px; }
+  p.fact { color: var(--accent); font-size: 14px; margin: 0 0 8px; }
+  p.intro { color: var(--ink-2); margin: 0; }
+  h2.group-heading { margin-bottom: 14px; }
+  p.group-label { color: var(--accent); font-size: 14px; margin: 0; }
+  .photos { display: flex; gap: 10px; overflow-x: auto; margin: 14px 0; align-items: flex-start; }
+  .photos > * { flex: 0 0 82%; margin: 0; }
+  .photos.is-single > * { flex-basis: 100%; }
+  .photos img, .photo img { width: 100%; max-height: 460px; object-fit: cover; }
+  .product, .recommendation { background: var(--card); border: 1px solid var(--hairline); border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+  .product-line { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-weight: 600; }
+  .product-price, .recommendation-eyebrow { color: var(--accent); }
+  .product-brand, .caption { color: var(--ink-2); font-size: 13px; display: block; }
+  .product-source { display: block; margin-top: 8px; }
+  .tags, .recommendation-meta { display: flex; gap: 8px; margin: 6px 0; font-size: 13px; color: var(--accent); font-weight: 600; }
+  .recommendation-title { font-size: 18px; margin: 4px 0; }
+  .recommendation-links a { display: inline-block; margin-right: 14px; }
+  dl.facts > div { padding: 8px 0; border-top: 1px solid var(--hairline); }
+  dl.facts dt { font-weight: 600; }
+  dl.facts dt::after { content: ":"; }
+  dl.facts dd { display: inline; margin: 0 0 0 4px; color: var(--ink-2); }
+  dl.facts dt { display: inline; }
+  aside.callout .strong { display: block; font-weight: 700; margin-bottom: 4px; }
+  aside.callout[data-tone="note"] { background: var(--note-bg); border-color: var(--note-border); }
+  aside.callout[data-tone="warning"] { background: var(--warn-bg); border-color: var(--warn-border); }
+  ol.steps { padding-left: 0; list-style: none; }
+  ol.steps li { margin-bottom: 8px; }
+  .step-n { color: var(--accent); font-weight: 700; margin-right: 8px; }
+  .table-scroll { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { border: 1px solid var(--hairline); padding: 8px; text-align: left; vertical-align: top; }
+  .cell-label, .visually-hidden { display: none; }
+  .back { font-size: 14px; }
+</style>
+
+</head>
+<body>
+<div class="wrap">
+<p class="back"><a href="/pages/">← 页面索引</a></p>
+<header class="header"><h1 class="title">Serving food on slate</h1><p class="fact is-known">18 photos</p><p class="intro">Travel and restaurant photos showing how slate boards frame sushi, small plates, desserts and meats. They are reference shots from other kitchens, not home plating.</p></header><section class="group"><hgroup class="group-head"><p class="group-label">4 photos</p><h2 class="group-heading">Sushi and sashimi</h2></hgroup><div aria-label="Sushi and sashimi on slate" class="photos" role="region"><div class="photo"><img alt="White-fish nigiri with pickled ginger on a square slate plate" loading="lazy" src="/serving-on-slate/1.jpg"/></div><div class="photo"><img alt="Tuna nigiri topped with scallions on dark slate" loading="lazy" src="/serving-on-slate/2.jpg"/></div><div class="photo"><img alt="Shrimp nigiri with wasabi and pickled ginger on slate" loading="lazy" src="/serving-on-slate/3.jpg"/></div><div class="photo"><img alt="Sashimi platter with daikon, shiso and radish on a large dark slate tray" loading="lazy" src="/serving-on-slate/4.jpg"/></div></div></section><section class="group"><hgroup class="group-head"><p class="group-label">3 photos</p><h2 class="group-heading">Small plates and boards</h2></hgroup><div aria-label="Small plates on slate" class="photos" role="region"><div class="photo"><img alt="Three fried dumplings with sauce dots on a slate board" loading="lazy" src="/serving-on-slate/5.jpg"/></div><div class="photo"><img alt="Terrine in a white dish with toasted brioche and jam on a slate board" loading="lazy" src="/serving-on-slate/6.jpg"/></div><div class="photo"><img alt="Flatbreads with toppings and an open tin of sardines on slate set into a wooden paddle board" loading="lazy" src="/serving-on-slate/7.jpg"/></div></div></section><section class="group"><hgroup class="group-head"><p class="group-label">8 photos</p><h2 class="group-heading">Desserts</h2></hgroup><div aria-label="Desserts on slate" class="photos" role="region"><div class="photo"><img alt="Colorful cacao-fruit-shaped mousse cakes on slate boards in a display case; the sign reads Kakaofrucht-Dessert, Camondas Manufaktur" loading="lazy" src="/serving-on-slate/8.jpg"/></div><div class="photo"><img alt="Two rectangular slate plates, each with a sundae: caramel-chocolate and strawberry with cream" loading="lazy" src="/serving-on-slate/9.jpg"/></div><div class="photo"><img alt="Round cheesecake with berry drizzle and crumbs on a slate board, beside a glass of yellow dessert cream" loading="lazy" src="/serving-on-slate/10.jpg"/></div><div class="photo"><img alt="Two crisp dessert dumplings with black sesame and caramel sauce on slate" loading="lazy" src="/serving-on-slate/11.jpg"/></div><div class="photo"><img alt="Layered sponge cake with balsamic drizzle and cream on a slate board, beside prosciutto and fried potatoes" loading="lazy" src="/serving-on-slate/12.jpg"/></div><div class="photo"><img alt="Cheesecake with berry drizzle on a slate board with a glass of yellow sorbet" loading="lazy" src="/serving-on-slate/13.jpg"/></div><div class="photo"><img alt="Two rectangular slate plates seen from the side, one with a caramel-topped flan and the other with a strawberry-topped cake, each with whipped cream and a rolled wafer" loading="lazy" src="/serving-on-slate/14.jpg"/></div><div class="photo"><img alt="The same two slate dessert plates from above, on a wooden table with a printed placemat" loading="lazy" src="/serving-on-slate/15.jpg"/></div></div></section><section class="group"><hgroup class="group-head"><p class="group-label">3 photos</p><h2 class="group-heading">Meats and mains</h2></hgroup><div aria-label="Meats and mains on slate" class="photos" role="region"><div class="photo"><img alt="Crispy fried pieces with chili and a crumbled topping on a rectangular slate board" loading="lazy" src="/serving-on-slate/16.jpg"/></div><div class="photo"><img alt="Glazed rib pieces with a herb sprig, half a lime and green peas on slate set in a wooden stand" loading="lazy" src="/serving-on-slate/17.jpg"/></div><div class="photo"><img alt="Thin slices of cured ham on a slate board, with a basket of bread beside it" loading="lazy" src="/serving-on-slate/18.jpg"/></div></div></section><section class="group"><h2 class="group-heading">Ideas to steal</h2><ul class="bullets"><li>Dark slate makes bright colors pop: red tuna, green shiso, berry drizzle.</li><li>Use the board as the canvas. Sauce dots, drizzles and crumbs go straight on the slate.</li><li>Leave empty space. A single piece of nigiri on a bare slate reads as its own course.</li><li>Set slate into wood, like the paddle board with the flatbreads, for a warmer look.</li><li>One small slate per person works well for desserts and small plates.</li></ul></section><footer class="closing">Reference photos collected in November 2026.</footer>
+</div>
+</body>
+</html>
